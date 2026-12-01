@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trợ lý số CBQL Mầm non</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kem:#FFF8EE; --giay:#FFFFFF; --muc:#3B3355; --nhat:#6E6787;
+  --cam:#FF8A65; --cam-dam:#E8673F; --bac-ha:#4DBFA8; --bac-ha-nhat:#DDF5EE;
+  --vang:#FFC94D; --vang-nhat:#FFF3D1; --troi:#5AB4E8; --troi-nhat:#E1F2FC;
+  --hong:#F38BA8; --hong-nhat:#FDE6EC; --tim:#9B87E8; --tim-nhat:#EEE9FC;
+  --vien:#F0E6D8; --bong:0 6px 0 rgba(59,51,85,.08), 0 14px 30px rgba(59,51,85,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:var(--kem);color:var(--muc);font-size:16px;line-height:1.55}
+h1,h2,h3,.baloo{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* thanh trên */
+.cauvong{height:6px;background:linear-gradient(90deg,var(--cam),var(--vang),var(--bac-ha),var(--troi),var(--tim),var(--hong))}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--vien)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:66px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer}
+.logo .bieu{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--vang),var(--cam));display:grid;place-items:center;font-size:22px;box-shadow:0 4px 0 var(--cam-dam)}
+.logo b{display:block;font-family:'Baloo 2';font-size:19px;line-height:1}
+.logo small{color:var(--nhat);font-size:12px}
+nav.menu{display:flex;gap:4px;flex-wrap:wrap;margin-left:8px}
+nav.menu button{border:0;background:transparent;padding:8px 12px;border-radius:999px;font-weight:700;color:var(--nhat);font-size:14px}
+nav.menu button:hover{background:var(--vang-nhat);color:var(--muc)}
+nav.menu button.on{background:var(--muc);color:#fff}
+.top .phai{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.top input,.top select{border:2px solid var(--vien);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;background:#fff;color:var(--muc);min-width:0}
+.top input{width:190px}
+.top input:focus,.top select:focus{outline:none;border-color:var(--bac-ha)}
+
+/* khung chung */
+section.view{display:none;padding:34px 0 60px}
+section.view.on{display:block}
+.tieu-muc{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:46px 0 16px;flex-wrap:wrap}
+.tieu-muc h2{font-size:30px}
+.tieu-muc p{margin:4px 0 0;color:var(--nhat)}
+.nut{border:0;border-radius:16px;padding:12px 20px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:transform .12s, box-shadow .12s}
+.nut:active{transform:translateY(3px)}
+.nut.cam{background:var(--cam);color:#fff;box-shadow:0 5px 0 var(--cam-dam)}
+.nut.cam:active{box-shadow:0 2px 0 var(--cam-dam)}
+.nut.trang{background:#fff;color:var(--muc);box-shadow:0 5px 0 #E6DCCD;border:2px solid var(--vien)}
+.nut.nho{padding:8px 14px;font-size:13px;border-radius:12px}
+.the{background:var(--giay);border-radius:22px;border:2px solid var(--vien);box-shadow:var(--bong);padding:20px}
+.luoi{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.nhan{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--vang-nhat);color:#8A6200}
+
+/* hero */
+.hero{border-radius:32px;padding:38px;background:
+  radial-gradient(circle at 92% 12%,rgba(255,201,77,.55) 0 70px,transparent 71px),
+  radial-gradient(circle at 6% 92%,rgba(90,180,232,.35) 0 90px,transparent 91px),
+  linear-gradient(135deg,#FFE3D3 0%,#FFF1DA 45%,#DDF5EE 100%);
+  display:grid;grid-template-columns:1.25fr 1fr;gap:30px;position:relative;overflow:hidden;border:2px solid #FBE1CC}
+.hero .ngoisao{position:absolute;font-size:26px;opacity:.6}
+.hero .kicker{font-weight:800;color:var(--cam-dam);font-size:14px;letter-spacing:.3px}
+.hero h1{font-size:46px;margin:8px 0 14px}
+.hero h1 span{color:var(--cam-dam)}
+.hero p.mo{font-size:17px;margin:0 0 16px}
+.doi-tuong{background:rgba(255,255,255,.7);border-radius:16px;padding:12px 16px;font-size:14px;margin-bottom:20px;border:2px dashed #F5C9A8}
+.doi-tuong b{color:var(--cam-dam)}
+.hero .cac-nut{display:flex;gap:12px;flex-wrap:wrap}
+.ban-lam-viec{background:#fff;border-radius:24px;padding:20px;box-shadow:0 8px 0 rgba(59,51,85,.07);border:2px solid #fff;align-self:start}
+.ban-lam-viec .tab-hd{display:inline-block;background:var(--bac-ha);color:#fff;font-weight:800;font-size:13px;padding:5px 14px;border-radius:999px;margin-bottom:12px}
+.chon-vai{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chon-vai button{border:2px solid var(--vien);background:#fff;border-radius:12px;padding:6px 10px;font-weight:700;font-size:13px;color:var(--nhat)}
+.chon-vai button.on{background:var(--muc);border-color:var(--muc);color:#fff}
+.viec{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:2px dotted var(--vien);cursor:pointer}
+.viec:last-child{border-bottom:0}
+.viec .so{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.viec b{display:block;font-size:15px;line-height:1.3}
+.viec small{color:var(--nhat);font-size:12px}
+.viec .mo{margin-left:auto;font-weight:800;color:var(--cam-dam);font-size:13px;white-space:nowrap}
+.viec:hover b{color:var(--cam-dam)}
+
+/* hôm nay */
+.homnay{display:flex;gap:14px;align-items:center;margin-top:18px;flex-wrap:wrap;font-weight:700}
+.homnay .o{background:#fff;border-radius:14px;padding:8px 14px;border:2px solid var(--vien);font-size:14px}
+
+/* văn bản */
+.vb .hl{font-size:12px;font-weight:800;color:var(--cam-dam)}
+.vb h3{font-size:20px;margin:4px 0 6px}
+.vb p{margin:0 0 8px;font-size:14px;color:var(--nhat)}
+.vb .canlam{font-size:14px;background:var(--bac-ha-nhat);border-radius:12px;padding:8px 10px;color:var(--muc)}
+.vb .canlam b{color:#1E7F6B}
+.vb a.goc{display:inline-block;margin-top:10px;font-size:13px;font-weight:800;color:var(--troi);text-decoration:none}
+.loc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.loc button{border:2px solid var(--vien);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;color:var(--nhat)}
+.loc button.on{background:var(--bac-ha);border-color:var(--bac-ha);color:#fff}
+
+/* công cụ */
+.cc{cursor:pointer;transition:transform .15s}
+.cc:hover{transform:translateY(-4px)}
+.cc .chu{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:12px}
+.cc h3{font-size:20px;margin-bottom:6px}
+.cc p{margin:0 0 10px;font-size:14px;color:var(--nhat)}
+.cc .ai{font-size:12px;font-weight:800;color:var(--nhat)}
+
+/* khóa học */
+.ngay{border-top:8px solid var(--cam)}
+.ngay .hl{font-size:13px;font-weight:800;color:var(--cam-dam)}
+.ngay h3{font-size:21px;margin:4px 0 8px}
+.ngay p{font-size:14px;color:var(--nhat);margin:0 0 12px}
+.thanh{height:10px;background:var(--vien);border-radius:99px;overflow:hidden}
+.thanh i{display:block;height:100%;background:linear-gradient(90deg,var(--bac-ha),var(--vang));border-radius:99px}
+.lab{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:2px dotted var(--vien)}
+.lab input{width:20px;height:20px;accent-color:var(--bac-ha);margin-top:3px;flex:none}
+.lab b{display:block}
+.lab small{color:var(--nhat)}
+
+/* quy tắc */
+.qt h3{font-size:19px;margin:8px 0 6px}
+.qt p{margin:0;font-size:14px;color:var(--nhat)}
+.qt .bieu{font-size:30px}
+
+/* câu hỏi */
+details{background:#fff;border:2px solid var(--vien);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer}
+details p{margin:10px 0 0;color:var(--nhat)}
+
+/* thư viện câu lệnh */
+.tv{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.ds-cl{max-height:72vh;overflow:auto;padding-right:4px}
+.cl-muc{padding:12px 14px;border-radius:16px;border:2px solid var(--vien);background:#fff;margin-bottom:8px;cursor:pointer}
+.cl-muc:hover{border-color:var(--vang)}
+.cl-muc.on{border-color:var(--cam);background:#FFF1EA}
+.cl-muc b{display:block;font-size:15px;line-height:1.3}
+.cl-muc small{color:var(--nhat);font-size:12px}
+.o-dien{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin:14px 0}
+.o-dien label{font-size:13px;font-weight:800;color:var(--nhat)}
+.o-dien input{width:100%;border:2px solid var(--vien);border-radius:12px;padding:9px 12px;font:inherit;font-size:14px}
+.o-dien input:focus,textarea:focus,.bang select:focus,.bang input:focus{outline:none;border-color:var(--bac-ha)}
+pre.cau-lenh{white-space:pre-wrap;background:#FFFCF6;border:2px dashed #EBCFA8;border-radius:16px;padding:16px;font-family:'Nunito';font-size:14.5px;margin:0}
+pre.cau-lenh mark{background:var(--vang-nhat);color:#8A6200;border-radius:6px;padding:0 3px}
+.ghichu{font-size:13px;color:var(--nhat);background:var(--troi-nhat);border-radius:12px;padding:10px 12px;margin-top:12px}
+
+/* công cụ chi tiết */
+textarea{width:100%;min-height:150px;border:2px solid var(--vien);border-radius:14px;padding:12px;font:inherit;font-size:14px;resize:vertical}
+.hang{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.truong{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800;color:var(--nhat)}
+.truong input,.truong select{border:2px solid var(--vien);border-radius:12px;padding:9px 12px;font:inherit;font-size:15px;color:var(--muc);width:170px}
+.kq{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-top:14px}
+.kq .o{border-radius:16px;padding:14px;background:var(--kem);border:2px solid var(--vien)}
+.kq .o small{display:block;color:var(--nhat);font-weight:700;font-size:13px}
+.kq .o b{font-size:24px;font-family:'Baloo 2'}
+.dat{color:#1E7F6B}.chuadat{color:#C2410C}
+.bang{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;overflow:auto}
+.bang th,.bang td{padding:8px;border-bottom:2px dotted var(--vien);text-align:center}
+.bang th:first-child,.bang td:first-child{text-align:left}
+.bang input{width:100%;border:2px solid var(--vien);border-radius:10px;padding:7px 9px;font:inherit;font-size:14px}
+.bang select{border:2px solid var(--vien);border-radius:10px;padding:6px;font:inherit;font-weight:800;width:58px;text-align:center}
+.bang select.A{background:#FDE2E2;color:#B42318}.bang select.R{background:#DDF5EE;color:#1E7F6B}
+.bang select.C{background:#FFF3D1;color:#8A6200}.bang select.I{background:#E1F2FC;color:#1E6FA8}
+.canh{border-radius:10px;padding:4px 8px;font-size:12px;font-weight:800}
+.canh.tot{background:#DDF5EE;color:#1E7F6B}.canh.loi{background:#FDE2E2;color:#B42318}
+.cuon{overflow-x:auto}
+.quaylai{border:0;background:none;font-weight:800;color:var(--cam-dam);padding:0;margin-bottom:14px;font-size:15px}
+
+footer{background:var(--muc);color:#E9E4F7;padding:34px 0;margin-top:20px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:24px}
+footer b{color:#fff;font-family:'Baloo 2';font-size:18px}
+footer a{display:block;color:#FFD99A;text-decoration:none;cursor:pointer;margin-bottom:4px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--muc);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99}
+.toast.hien{transform:translateX(-50%) translateY(0)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding:26px}
+  .hero h1{font-size:36px}
+  .tv{grid-template-columns:1fr}
+  .ds-cl{max-height:none}
+  footer .wrap{grid-template-columns:1fr}
+  .top input{width:140px}
+}
+</style>
+</head>
+<body>
+<div class="cauvong"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" data-go="home"><span class="bieu">🌱</span><span><b>Trợ lý số CBQL Mầm non</b><small>CĐS &amp; AI trong quản trị · cập nhật 01/12/2026</small></span></a>
+    <nav class="menu" id="menu">
+      <button data-go="home" class="on">Tổng quan</button>
+      <button data-go="prompts">Câu lệnh AI</button>
+      <button data-go="tools">Công cụ</button>
+      <button data-go="docs">Văn bản</button>
+      <button data-go="course">Khóa học</button>
+      <button data-go="safety">An toàn AI</button>
+    </nav>
+    <div class="phai">
+      <input id="timkiem" type="search" placeholder="Tìm câu lệnh, văn bản…" aria-label="Tìm kiếm">
+      <select id="vaitro" aria-label="Chọn vai trò"></select>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- TỔNG QUAN -->
+<section class="view on" id="v-home">
+  <div class="hero">
+    <span class="ngoisao" style="top:18px;right:120px">⭐</span>
+    <span class="ngoisao" style="bottom:20px;left:46%">☁️</span>
+    <div>
+      <div class="kicker">Bồi dưỡng CĐS &amp; AI · Module 1–3 · bản dành cho cấp Mầm non</div>
+      <h1>Trợ lý quản trị số cho <span>cán bộ quản lý mầm non</span></h1>
+      <p class="mo">Câu lệnh AI soạn sẵn theo vai trò, công cụ chạy ngay trên trình duyệt (ẩn danh dữ liệu, cân đối khẩu phần, tính tiền ăn, ma trận RACI), văn bản cần lưu ý và bài thực hành 4 ngày có hướng dẫn từng bước.</p>
+      <div class="doi-tuong"><b>Đối tượng:</b> Hiệu trưởng, Hiệu phó phụ trách phân hiệu (chuyên môn và nuôi dưỡng – bán trú), Chuyên viên phụ trách giáo dục mầm non cấp xã/phường.</div>
+      <div class="cac-nut">
+        <button class="nut cam" data-go="prompts">📚 Mở thư viện câu lệnh</button>
+        <button class="nut trang" data-go="tools">🧰 Công cụ dùng ngay</button>
+        <button class="nut trang" data-go="docs">📜 Văn bản cần lưu ý</button>
+      </div>
+      <div class="homnay" id="homnay"></div>
+    </div>
+    <div class="ban-lam-viec">
+      <span class="tab-hd">Bàn làm việc hôm nay</span>
+      <div class="chon-vai" id="chonvai"></div>
+      <div id="dsviec"></div>
+    </div>
+  </div>
+
+  <div class="tieu-muc"><div><h2>📌 Văn bản cần lưu ý</h2><p>Những quy định ảnh hưởng trực tiếp đến công việc quản lý ở trường mầm non. Luôn đối chiếu văn bản gốc trước khi trích dẫn.</p></div><button class="nut trang nho" data-go="docs">Xem đủ danh mục →</button></div>
+  <div class="luoi" id="vb-noibat"></div>
+
+  <div class="tieu-muc"><div><h2>🧰 Công cụ dùng ngay</h2><p>Chạy hoàn toàn trên trình duyệt của thầy/cô, dữ liệu không gửi đi đâu.</p></div></div>
+  <div class="luoi" id="cc-noibat"></div>
+
+  <div class="tieu-muc"><div><h2>🗓️ Khóa thực hành 4 ngày</h2><p>Mỗi ngày gắn với các mục trong khung chương trình; nhiệm vụ đã điều chỉnh cho trường mầm non.</p></div></div>
+  <div class="luoi" id="kh-noibat"></div>
+
+  <div class="tieu-muc"><div><h2>🛡️ Quy tắc an toàn khi thực hành với AI</h2><p>Áp dụng xuyên suốt 4 ngày, đặc biệt với dữ liệu và hình ảnh trẻ em.</p></div></div>
+  <div class="luoi" id="qt-noibat"></div>
+
+  <div class="tieu-muc"><div><h2>💬 Câu hỏi thường gặp</h2></div></div>
+  <div id="faq"></div>
+</section>
+
+<!-- CÂU LỆNH -->
+<section class="view" id="v-prompts">
+  <div class="tieu-muc" style="margin-top:0"><div><h2>📚 Thư viện câu lệnh AI</h2><p>Chọn câu lệnh, điền vào các ô vàng, bấm sao chép rồi dán vào Gemini. Cấu trúc 5 thành phần R-C-T-I-F: Vai trò – Bối cảnh – Nhiệm vụ – Yêu cầu – Định dạng.</p></div></div>
+  <div class="loc" id="loc-cl"></div>
+  <div class="tv">
+    <div class="ds-cl" id="ds-cl"></div>
+    <div class="the" id="chitiet-cl"></div>
+  </div>
+</section>
+
+<!-- CÔNG CỤ -->
+<section class="view" id="v-tools">
+  <div id="tools-list">
+    <div class="tieu-muc" style="margin-top:0"><div><h2>🧰 Công cụ dùng ngay</h2><p>Không cần cài đặt, không cần đăng nhập. Mọi phép tính chạy trên máy của thầy/cô.</p></div></div>
+    <div class="luoi" id="cc-tatca"></div>
+  </div>
+  <div id="tool-detail" style="display:none"></div>
+</section>
+
+<!-- VĂN BẢN -->
+<section class="view" id="v-docs">
+  <div class="tieu-muc" style="margin-top:0"><div><h2>📜 Văn bản pháp quy cấp Mầm non</h2><p>Tóm tắt "việc cần làm" cho nhà trường. Thông tin mang tính tra cứu nhanh, luôn kiểm tra hiệu lực và nội dung trên văn bản gốc.</p></div></div>
+  <div class="loc" id="loc-vb"></div>
+  <div class="luoi" id="vb-tatca"></div>
+</section>
+
+<!-- KHÓA HỌC -->
+<section class="view" id="v-course">
+  <div class="tieu-muc" style="margin-top:0"><div><h2>🗓️ Khóa thực hành 4 ngày</h2><p>Tích vào từng bài khi hoàn thành. Tiến độ lưu ngay trên trình duyệt của thầy/cô.</p></div><button class="nut trang nho" id="xoa-tiendo">Làm lại từ đầu</button></div>
+  <div id="kh-tatca" class="luoi" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"></div>
+</section>
+
+<!-- AN TOÀN -->
+<section class="view" id="v-safety">
+  <div class="tieu-muc" style="margin-top:0"><div><h2>🛡️ Quy tắc an toàn khi thực hành với AI</h2><p>Trẻ mầm non chưa thể tự bảo vệ dữ liệu của mình. Người lớn phải làm thay các con.</p></div></div>
+  <div class="luoi" id="qt-tatca"></div>
+  <div class="tieu-muc"><div><h2>🚦 Phân loại dữ liệu trước khi dùng AI</h2></div></div>
+  <div class="the cuon">
+    <table class="bang">
+      <tr><th>Mức</th><th style="text-align:left">Ví dụ</th><th>Đưa vào AI?</th></tr>
+      <tr><td>🟢 Công khai</td><td style="text-align:left">Thực đơn, kế hoạch chủ đề, văn bản pháp quy, lịch công tác</td><td><span class="canh tot">Được</span></td></tr>
+      <tr><td>🟡 Nội bộ</td><td style="text-align:left">Sĩ số theo lớp (chỉ con số), phân công giáo viên, trích yếu văn bản đến</td><td><span class="canh tot">Được, đã bỏ tên người</span></td></tr>
+      <tr><td>🔴 Nhạy cảm</td><td style="text-align:left">Họ tên + ngày sinh trẻ, ảnh có mặt trẻ, cân nặng – bệnh lí – dị ứng, hoàn cảnh gia đình, số định danh, lương</td><td><span class="canh loi">Không</span></td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Trợ lý số CBQL Mầm non</b><br>Tài liệu bồi dưỡng CĐS &amp; AI trong quản trị cơ sở giáo dục mầm non.</div>
+    <div><a data-go="prompts">Thư viện câu lệnh</a><a data-go="tools">Công cụ</a><a data-go="docs">Văn bản</a><a data-go="course">Khóa học</a></div>
+    <div>Cập nhật 01/12/2026. Nội dung văn bản chỉ để tra cứu nhanh – luôn đối chiếu văn bản gốc. Dữ liệu nhập vào công cụ chỉ lưu trên thiết bị của bạn.</div>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ DỮ LIỆU ============ */
+const VAI = {
+  ht:{ten:'Hiệu trưởng'},
+  hp:{ten:'Hiệu phó'},
+  cv:{ten:'Chuyên viên xã/phường'}
+};
+const MAU = ['#FF8A65','#4DBFA8','#5AB4E8','#9B87E8','#F38BA8','#FFC94D'];
+
+const NHOM_CL = ['Tất cả','Điều hành – Văn bản','Chuyên môn – Chương trình','Nuôi dưỡng – Y tế','Phụ huynh – Truyền thông','Đội ngũ','Dữ liệu – Báo cáo'];
+
+const CAULENH = [
+ {id:'kh-namhoc',nhom:'Điều hành – Văn bản',vai:['ht'],ten:'Kế hoạch năm học của nhà trường',
+  text:`Vai trò: Bạn là chuyên gia quản lý giáo dục mầm non, am hiểu Điều lệ trường mầm non và Chương trình Giáo dục mầm non hiện hành.
+Bối cảnh: Trường [tên trường] có [số nhóm, lớp] nhóm/lớp, [số trẻ] trẻ, [số cán bộ, giáo viên, nhân viên] cán bộ, giáo viên, nhân viên; điểm mạnh: [điểm mạnh]; khó khăn: [khó khăn].
+Nhiệm vụ: Xây dựng dàn ý Kế hoạch giáo dục năm học [năm học] theo nhiệm vụ trọng tâm của ngành.
+Yêu cầu: Có căn cứ, mục tiêu đo được (SMART), nhiệm vụ – giải pháp theo các mảng: nuôi dưỡng – chăm sóc – bảo vệ an toàn trẻ; thực hiện chương trình; phát triển đội ngũ; chuyển đổi số; phối hợp gia đình; kiểm tra, đánh giá. Không bịa số hiệu văn bản – chỗ nào cần căn cứ thì ghi [cần bổ sung số hiệu].
+Định dạng: Đề mục La Mã, kèm bảng phân công thực hiện theo tháng.`},
+ {id:'vb-thongbao',nhom:'Điều hành – Văn bản',vai:['ht','hp'],ten:'Soạn thông báo nội bộ đúng thể thức',
+  text:`Vai trò: Bạn là văn thư trường mầm non, nắm vững thể thức văn bản hành chính theo Nghị định 30/2020/NĐ-CP.
+Bối cảnh: Trường [tên trường] cần thông báo về [nội dung cần thông báo] gửi [đối tượng nhận].
+Nhiệm vụ: Soạn thông báo hoàn chỉnh.
+Yêu cầu: Đủ các thành phần thể thức (quốc hiệu, tên cơ quan, số kí hiệu để trống, địa danh ngày tháng, trích yếu, nội dung, nơi nhận, chức vụ người kí); lời văn ngắn gọn, rõ thời gian – địa điểm – người phụ trách.
+Định dạng: Văn bản hoàn chỉnh, sau đó liệt kê 3 điểm người kí cần kiểm tra lại.`},
+ {id:'vb-raso',nhom:'Điều hành – Văn bản',vai:['ht'],ten:'Rà soát thể thức văn bản trước khi kí',
+  text:`Vai trò: Bạn là chuyên viên pháp chế, chuyên rà soát thể thức văn bản theo Nghị định 30/2020/NĐ-CP.
+Bối cảnh: Dưới đây là dự thảo văn bản của trường mầm non (đã xóa thông tin cá nhân):
+[dán nội dung dự thảo]
+Nhiệm vụ: Rà soát thể thức và kĩ thuật trình bày.
+Yêu cầu: Chỉ ra lỗi theo từng thành phần thể thức, lỗi chính tả, câu tối nghĩa; đề xuất cách sửa; không tự ý thay đổi nội dung chuyên môn.
+Định dạng: Bảng 3 cột: Vị trí – Lỗi – Đề xuất sửa.`},
+ {id:'bc-hocky',nhom:'Dữ liệu – Báo cáo',vai:['ht','cv'],ten:'Báo cáo sơ kết học kì I',
+  text:`Vai trò: Bạn là hiệu trưởng trường mầm non giàu kinh nghiệm viết báo cáo.
+Bối cảnh: Số liệu học kì I (đã tổng hợp, không có tên trẻ): tỉ lệ chuyên cần [tỉ lệ chuyên cần]%, trẻ suy dinh dưỡng thể nhẹ cân [tỉ lệ]%, thể thấp còi [tỉ lệ]%, thừa cân – béo phì [tỉ lệ]%; số chuyên đề đã tổ chức [số]; hoạt động nổi bật: [hoạt động nổi bật]; tồn tại: [tồn tại].
+Nhiệm vụ: Viết báo cáo sơ kết học kì I năm học [năm học].
+Yêu cầu: Đánh giá theo từng nhiệm vụ trọng tâm, có số liệu minh chứng, nêu nguyên nhân tồn tại và giải pháp học kì II; giọng văn hành chính, khách quan.
+Định dạng: Báo cáo có đề mục, kèm bảng số liệu so sánh với cùng kì năm trước (để trống cột năm trước nếu chưa có).`},
+ {id:'kh-chude',nhom:'Chuyên môn – Chương trình',vai:['hp'],ten:'Kế hoạch giáo dục chủ đề',
+  text:`Vai trò: Bạn là Hiệu phó phụ trách phân hiệu trường mầm non, nắm vững Chương trình Giáo dục mầm non.
+Bối cảnh: Khối [độ tuổi] tuổi, chủ đề "[tên chủ đề]", thực hiện [số tuần] tuần từ [ngày bắt đầu]; điều kiện của trường: [điều kiện cơ sở vật chất].
+Nhiệm vụ: Xây dựng kế hoạch giáo dục chủ đề.
+Yêu cầu: Mục tiêu theo 5 lĩnh vực (thể chất, nhận thức, ngôn ngữ, tình cảm – kĩ năng xã hội, thẩm mĩ) phù hợp độ tuổi; chia chủ đề nhánh theo tuần; nội dung – hoạt động gồm hoạt động học, chơi, ngoài trời, góc, lễ hội; lấy trẻ làm trung tâm, "học bằng chơi, chơi mà học"; không dùng màn hình cho trẻ quá mức cần thiết.
+Định dạng: Bảng mạng nội dung và bảng kế hoạch tuần (Thứ Hai – Thứ Sáu).`},
+ {id:'muctieu-nhanh',nhom:'Chuyên môn – Chương trình',vai:['hp'],ten:'Mục tiêu chủ đề nhánh theo 5 lĩnh vực',
+  text:`Vai trò: Bạn là chuyên gia chương trình giáo dục mầm non.
+Bối cảnh: Khối [độ tuổi] tuổi, chủ đề "[tên chủ đề]", chủ đề nhánh "[tên chủ đề nhánh]".
+Nhiệm vụ: Viết mục tiêu cho chủ đề nhánh.
+Yêu cầu: 3–5 mục tiêu cho mỗi lĩnh vực phát triển, dùng động từ quan sát được (trẻ nhận biết, gọi tên, thực hiện được…), phù hợp độ tuổi, có thể đánh giá cuối tuần.
+Định dạng: Bảng 2 cột: Lĩnh vực – Mục tiêu.`},
+ {id:'steam',nhom:'Chuyên môn – Chương trình',vai:['hp'],ten:'Hoạt động STEAM "chơi mà học"',
+  text:`Vai trò: Bạn là giáo viên mầm non cốt cán về giáo dục STEAM.
+Bối cảnh: Lớp [độ tuổi] tuổi, chủ đề "[tên chủ đề]", nguyên vật liệu sẵn có: [nguyên vật liệu].
+Nhiệm vụ: Thiết kế 1 hoạt động STEAM theo quy trình 5E hoặc EDP.
+Yêu cầu: Mục tiêu tích hợp S-T-E-A-M rõ ràng; trẻ được trải nghiệm, khám phá bằng tay; an toàn; thời lượng phù hợp độ tuổi; có câu hỏi mở gợi tư duy; không dùng thiết bị điện tử cho trẻ.
+Định dạng: Giáo án gồm: mục tiêu, chuẩn bị, tiến trình (theo các bước), câu hỏi gợi mở, cách đánh giá.`},
+ {id:'phieu-duygio',nhom:'Chuyên môn – Chương trình',vai:['hp','ht'],ten:'Phiếu dự giờ hoạt động có ứng dụng CNTT',
+  text:`Vai trò: Bạn là chuyên gia đánh giá hoạt động giáo dục mầm non.
+Bối cảnh: Trường [tên trường] cần phiếu dự giờ cho hoạt động có ứng dụng CNTT ở khối [độ tuổi] tuổi. Nguyên tắc: công nghệ phục vụ sư phạm, không lạm dụng màn hình với trẻ.
+Nhiệm vụ: Xây dựng phiếu dự giờ.
+Yêu cầu: 4 nhóm tiêu chí: mục tiêu – nội dung; phương pháp, tổ chức (trẻ là trung tâm); ứng dụng CNTT hợp lí (thời lượng màn hình, học liệu chất lượng, không thay thế trải nghiệm thật); hiệu quả trên trẻ. Mỗi tiêu chí có mô tả mức Tốt – Khá – Đạt – Chưa đạt.
+Định dạng: Bảng chấm điểm thang 20, có ô nhận xét.`},
+ {id:'danhgia-chude',nhom:'Chuyên môn – Chương trình',vai:['hp'],ten:'Tổng hợp đánh giá cuối chủ đề (đã ẩn danh)',
+  text:`Vai trò: Bạn là Hiệu phó phụ trách chuyên môn của phân hiệu.
+Bối cảnh: Kết quả đánh giá cuối chủ đề "[tên chủ đề]" của khối [độ tuổi] tuổi theo từng mục tiêu (chỉ có số trẻ đạt/chưa đạt, không có tên trẻ):
+[dán bảng số liệu đã ẩn danh]
+Nhiệm vụ: Phân tích kết quả và đề xuất điều chỉnh.
+Yêu cầu: Chỉ ra mục tiêu trẻ đạt tốt, mục tiêu tỉ lệ chưa đạt cao; nguyên nhân có thể; đề xuất điều chỉnh cho chủ đề sau và hoạt động hỗ trợ nhóm trẻ chưa đạt.
+Định dạng: 3 phần ngắn gọn, mỗi phần gạch đầu dòng.`},
+ {id:'thucdon',nhom:'Nuôi dưỡng – Y tế',vai:['hp'],ten:'Thực đơn tuần cân đối theo mùa',
+  text:`Vai trò: Bạn là chuyên gia dinh dưỡng mầm non.
+Bối cảnh: Trường [tên trường] ở [địa phương], mùa [mùa], mức tiền ăn [mức tiền ăn] đồng/trẻ/ngày, cho khối [Nhà trẻ hoặc Mẫu giáo]; bếp nấu [số bữa] bữa (chính + phụ).
+Nhiệm vụ: Gợi ý thực đơn 5 ngày (Thứ Hai – Thứ Sáu).
+Yêu cầu: Đa dạng thực phẩm, ưu tiên thực phẩm theo mùa ở địa phương; món dễ ăn với trẻ; không lặp món trong tuần; nêu ước tính tỉ lệ đạm – béo – bột đường để nhân viên y tế đối chiếu trên phần mềm dinh dưỡng; lưu ý trẻ dị ứng phổ biến (không dùng thông tin trẻ cụ thể).
+Định dạng: Bảng thực đơn theo ngày (bữa chính, bữa phụ), sau đó danh sách thực phẩm cần mua theo nhóm.`},
+ {id:'zalo-thucdon',nhom:'Phụ huynh – Truyền thông',vai:['hp','ht'],ten:'Thông báo thực đơn tuần cho phụ huynh (Zalo OA)',
+  text:`Vai trò: Bạn là cán bộ truyền thông trường mầm non, văn phong ấm áp, gần gũi.
+Bối cảnh: Thực đơn tuần [tuần] của trường [tên trường]: [dán thực đơn].
+Nhiệm vụ: Viết tin nhắn Zalo OA gửi phụ huynh.
+Yêu cầu: Tối đa 150 chữ, có biểu tượng cảm xúc vừa phải, nêu 1 mẹo dinh dưỡng tại nhà phù hợp với thực đơn; không nhắc tên hay ảnh trẻ cụ thể.
+Định dạng: 1 tin nhắn hoàn chỉnh.`},
+ {id:'phongdich',nhom:'Nuôi dưỡng – Y tế',vai:['hp'],ten:'Kế hoạch phòng chống dịch bệnh theo mùa',
+  text:`Vai trò: Bạn là nhân viên y tế trường học có kinh nghiệm ở trường mầm non.
+Bối cảnh: Trường [tên trường], thời điểm [tháng], dịch bệnh cần lưu ý: [dịch bệnh, ví dụ tay chân miệng, cúm, sốt xuất huyết].
+Nhiệm vụ: Lập kế hoạch phòng chống.
+Yêu cầu: Biện pháp vệ sinh lớp, đồ chơi; theo dõi sức khỏe trẻ hằng ngày; quy trình xử lí khi phát hiện trẻ nghi mắc; phối hợp phụ huynh và trạm y tế; phân công rõ người thực hiện (theo vị trí, không ghi tên).
+Định dạng: Bảng: Nội dung – Người thực hiện – Thời gian – Minh chứng.`},
+ {id:'kiemthuc',nhom:'Nuôi dưỡng – Y tế',vai:['hp'],ten:'Bảng kiểm an toàn thực phẩm & kiểm thực 3 bước',
+  text:`Vai trò: Bạn là chuyên gia an toàn thực phẩm bếp ăn tập thể trường mầm non.
+Bối cảnh: Bếp trường [tên trường] phục vụ [số suất] suất/ngày, hình thức [bếp một chiều hoặc chưa một chiều].
+Nhiệm vụ: Xây dựng bảng kiểm hằng ngày.
+Yêu cầu: Bám quy trình kiểm thực 3 bước và lưu mẫu thức ăn theo hướng dẫn của Bộ Y tế; gồm: giao nhận thực phẩm, sơ chế – chế biến, chia ăn, lưu mẫu, vệ sinh dụng cụ, vệ sinh cá nhân nhân viên bếp; có cột Đạt/Chưa đạt và người kiểm tra.
+Định dạng: Bảng kiểm in được trên 1 trang A4.`},
+ {id:'thu-anh',nhom:'Phụ huynh – Truyền thông',vai:['ht'],ten:'Thư xin ý kiến phụ huynh về chụp, đăng ảnh trẻ',
+  text:`Vai trò: Bạn là hiệu trưởng trường mầm non, hiểu quy định về bảo vệ dữ liệu cá nhân của trẻ em.
+Bối cảnh: Trường [tên trường] muốn chụp ảnh hoạt động của trẻ để [mục đích, ví dụ lưu hồ sơ chuyên môn, đăng trang thông tin của trường].
+Nhiệm vụ: Soạn thư gửi cha mẹ trẻ kèm phiếu đồng ý.
+Yêu cầu: Giải thích rõ mục đích, phạm vi đăng tải, thời gian lưu giữ, người được tiếp cận; cam kết không đăng kèm họ tên đầy đủ, ngày sinh, lớp; cha mẹ có quyền đồng ý một phần, từ chối hoặc rút lại đồng ý bất kì lúc nào; giọng văn thân thiện.
+Định dạng: Thư 1 trang + phiếu có các ô tích lựa chọn và chỗ kí.`},
+ {id:'bd-nangluc',nhom:'Đội ngũ',vai:['ht','hp'],ten:'Kế hoạch bồi dưỡng năng lực số cho giáo viên',
+  text:`Vai trò: Bạn là chuyên gia bồi dưỡng giáo viên mầm non về chuyển đổi số.
+Bối cảnh: Trường có [số giáo viên] giáo viên; khảo sát cho thấy [kết quả khảo sát năng lực số, ví dụ 40% chưa dùng thành thạo phần mềm sổ theo dõi trẻ].
+Nhiệm vụ: Lập kế hoạch bồi dưỡng năng lực số trong năm học.
+Yêu cầu: Bám khung năng lực số hiện hành; chia 3 nhóm trình độ; nội dung thiết thực (phần mềm quản lí trẻ, Google Drive, soạn học liệu, AI hỗ trợ soạn bài, an toàn dữ liệu trẻ); hình thức "đôi bạn số", sinh hoạt chuyên môn; có chỉ số đo kết quả.
+Định dạng: Bảng theo tháng: Nội dung – Nhóm đối tượng – Hình thức – Người phụ trách – Sản phẩm.`},
+ {id:'gv-lontuoi',nhom:'Đội ngũ',vai:['ht','hp'],ten:'Hỗ trợ giáo viên lớn tuổi dùng phần mềm (ADKAR)',
+  text:`Vai trò: Bạn là chuyên gia quản trị sự thay đổi trong nhà trường.
+Bối cảnh: Một giáo viên mầm non [số năm công tác] năm công tác ngại dùng phần mềm [tên phần mềm]; lí do quan sát được: [lí do].
+Nhiệm vụ: Đề xuất kế hoạch hỗ trợ 4 tuần theo mô hình ADKAR.
+Yêu cầu: Tôn trọng, không gây áp lực trước tập thể; bắt đầu từ 1 thao tác đơn giản; có "đôi bạn số"; giảm việc làm hai lần (sổ giấy và phần mềm); có cách ghi nhận tiến bộ.
+Định dạng: Bảng 5 giai đoạn ADKAR × việc làm cụ thể, kèm lộ trình theo tuần.`},
+ {id:'kt-truong',nhom:'Điều hành – Văn bản',vai:['cv'],ten:'Kế hoạch kiểm tra các trường mầm non trên địa bàn',
+  text:`Vai trò: Bạn là chuyên viên phụ trách giáo dục mầm non cấp xã/phường.
+Bối cảnh: Địa bàn có [số trường] trường mầm non (công lập và ngoài công lập), [số nhóm lớp độc lập] nhóm lớp độc lập; trọng tâm năm nay: [trọng tâm].
+Nhiệm vụ: Lập kế hoạch kiểm tra trong năm học.
+Yêu cầu: Nội dung: an toàn trẻ, nuôi dưỡng – an toàn thực phẩm, thực hiện chương trình, điều kiện cơ sở vật chất, chuyển đổi số; lịch kiểm tra theo tháng; hình thức (định kì, đột xuất); thành phần đoàn; mẫu biên bản rút gọn.
+Định dạng: Kế hoạch có đề mục + bảng lịch kiểm tra.`},
+ {id:'bc-phocap',nhom:'Dữ liệu – Báo cáo',vai:['cv'],ten:'Tổng hợp số liệu phổ cập giáo dục mầm non 3–5 tuổi',
+  text:`Vai trò: Bạn là chuyên viên thống kê giáo dục.
+Bối cảnh: Số liệu tổng hợp từ các trường (không có tên trẻ):
+[dán bảng: trường – số trẻ 3, 4, 5 tuổi trên địa bàn – số trẻ ra lớp]
+Nhiệm vụ: Tính tỉ lệ huy động trẻ ra lớp theo từng độ tuổi và từng trường; nhận xét.
+Yêu cầu: Chỉ ra trường/độ tuổi có tỉ lệ thấp; nêu nguyên nhân cần xác minh; đề xuất giải pháp huy động gắn với mục tiêu phổ cập giáo dục mầm non cho trẻ 3–5 tuổi. Kiểm tra lại các phép tính.
+Định dạng: Bảng tỉ lệ + 5 gạch đầu dòng nhận xét.`},
+ {id:'pt-dinhduong',nhom:'Dữ liệu – Báo cáo',vai:['hp','cv'],ten:'Phân tích tình trạng dinh dưỡng toàn trường (đã ẩn danh)',
+  text:`Vai trò: Bạn là chuyên gia dinh dưỡng trẻ em.
+Bối cảnh: Kết quả cân đo đợt [đợt cân đo] của trường (số liệu tổng hợp theo khối, không có tên trẻ):
+[dán bảng số liệu]
+Nhiệm vụ: Phân tích và đề xuất biện pháp.
+Yêu cầu: So sánh giữa các khối và với đợt trước; nêu các nhóm cần can thiệp; đề xuất biện pháp ở trường và phối hợp gia đình; không đưa ra chẩn đoán y khoa cho cá nhân.
+Định dạng: Nhận xét ngắn + bảng biện pháp (Biện pháp – Đối tượng – Người thực hiện).`},
+ {id:'de-an-cds',nhom:'Điều hành – Văn bản',vai:['ht','hp','cv'],ten:'Đề cương Kế hoạch CĐS & AI trường mầm non 2026–2030',
+  text:`Vai trò: Bạn là chuyên gia tư vấn chuyển đổi số giáo dục mầm non.
+Bối cảnh: Trường [tên trường], hiện trạng: [hiện trạng hạ tầng, phần mềm đang dùng, năng lực số đội ngũ].
+Nhiệm vụ: Lập đề cương Kế hoạch chuyển đổi số và ứng dụng AI giai đoạn 2026–2030.
+Yêu cầu: 6 mục: Căn cứ pháp lí (ghi [cần bổ sung số hiệu] nếu không chắc chắn); Mục tiêu SMART; Nội dung theo 3 trụ cột (quản trị nhà trường số; tương tác số với gia đình; hỗ trợ giáo viên – không lạm dụng màn hình với trẻ); Lộ trình 3 giai đoạn; Phân công RACI; Dự toán và quản trị rủi ro (có an toàn dữ liệu trẻ em).
+Định dạng: Đề cương chi tiết có đánh số, kèm bảng lộ trình.`}
+];
+
+const BANLAMVIEC = {
+  ht:[['Kế hoạch năm học của nhà trường','Câu lệnh','p:kh-namhoc'],['Rà soát thể thức trước khi kí','Câu lệnh','p:vb-raso'],['Ma trận RACI bán trú & học phí','Công cụ','t:raci'],['Thư xin ý kiến về ảnh trẻ','Câu lệnh','p:thu-anh'],['Luật Bảo vệ dữ liệu cá nhân','Văn bản','d:luat91']],
+  hp:[['Kế hoạch giáo dục chủ đề','Câu lệnh','p:kh-chude'],['Mục tiêu chủ đề nhánh','Câu lệnh','p:muctieu-nhanh'],['Cân đối khẩu phần dinh dưỡng','Công cụ','t:khauphan'],['Bảng kiểm thực 3 bước','Câu lệnh','p:kiemthuc'],['Tính tiền ăn & hoàn trả','Công cụ','t:tienan']],
+  cv:[['Kế hoạch kiểm tra các trường','Câu lệnh','p:kt-truong'],['Số liệu phổ cập 3–5 tuổi','Câu lệnh','p:bc-phocap'],['Nghị quyết phổ cập GDMN 3–5 tuổi','Văn bản','d:nq218'],['Phân tích dinh dưỡng toàn trường','Câu lệnh','p:pt-dinhduong'],['Ẩn danh hóa dữ liệu','Công cụ','t:andanh']]
+};
+
+const NHOM_VB = ['Tất cả','Dữ liệu – An toàn','Chính sách','Tổ chức – Chương trình','Nuôi dưỡng – Y tế','Văn thư – CĐS'];
+const VANBAN = [
+ {id:'luat91',nhom:'Dữ liệu – An toàn',hl:'Hiệu lực 01/01/2026',so:'Luật 91/2025/QH15',ten:'Luật Bảo vệ dữ liệu cá nhân',lam:'Rà soát quy chế chụp, đăng ảnh trẻ; phiếu đồng ý của cha mẹ; phân quyền truy cập sổ theo dõi trẻ, hồ sơ sức khỏe.',noibat:1},
+ {id:'nd13',nhom:'Dữ liệu – An toàn',hl:'Ban hành 17/4/2023',so:'Nghị định 13/2023/NĐ-CP',ten:'Bảo vệ dữ liệu cá nhân',lam:'Đối chiếu hiệu lực sau khi Luật Bảo vệ dữ liệu cá nhân có hiệu lực; cập nhật văn bản hướng dẫn mới nếu có.'},
+ {id:'nq218',nhom:'Chính sách',hl:'Hiệu lực 26/6/2025',so:'Nghị quyết 218/2025/QH15',ten:'Phổ cập giáo dục mầm non cho trẻ em từ 3 đến 5 tuổi',lam:'Rà soát dữ liệu điều tra trẻ trên địa bàn, tỉ lệ huy động trẻ 3–5 tuổi; chuẩn bị hồ sơ phổ cập; lập danh sách trẻ thuộc diện hỗ trợ ăn trưa, chi phí học tập theo Nghị định 277/2025/NĐ-CP.',noibat:1},
+ {id:'nd277',nhom:'Chính sách',hl:'Ban hành 20/10/2025',so:'Nghị định 277/2025/NĐ-CP',ten:'Quy định chi tiết Nghị quyết 218/2025/QH15 về phổ cập GDMN cho trẻ 3–5 tuổi',lam:'Đầu năm học rà soát, lập danh sách trẻ 3–5 tuổi thuộc diện hỗ trợ ăn trưa (360.000 đ/tháng, tối đa 9 tháng) và chi phí học tập, gửi UBND cấp xã.',noibat:1},
+ {id:'mienhp',nhom:'Chính sách',hl:'Áp dụng từ năm học 2025–2026',so:'Nghị quyết của Quốc hội (26/6/2025)',ten:'Miễn, hỗ trợ học phí đối với trẻ em mầm non, học sinh phổ thông',lam:'Rà soát các khoản thu; thông báo công khai cho cha mẹ; chuyển thu tiền ăn, dịch vụ sang không tiền mặt.',noibat:1},
+ {id:'tt02',nhom:'Văn thư – CĐS',hl:'Năm 2025',so:'Thông tư 02/2025/TT-BGDĐT',ten:'Khung năng lực số',lam:'Khảo sát năng lực số đội ngũ, lập kế hoạch bồi dưỡng; lưu ý miền ứng dụng AI có trách nhiệm.',noibat:1},
+ {id:'tt52',nhom:'Tổ chức – Chương trình',hl:'Ban hành 31/12/2020',so:'Thông tư 52/2020/TT-BGDĐT',ten:'Điều lệ trường mầm non',lam:'Căn cứ tổ chức nhóm, lớp, nhiệm vụ của hiệu trưởng, giáo viên, nhân viên, hồ sơ quản lí.'},
+ {id:'vbhn01',nhom:'Tổ chức – Chương trình',hl:'Hợp nhất 2021',so:'VBHN 01/VBHN-BGDĐT',ten:'Chương trình Giáo dục mầm non (gồm sửa đổi theo TT 51/2020)',lam:'Căn cứ xây dựng kế hoạch giáo dục, mục tiêu theo 5 lĩnh vực, chế độ sinh hoạt, nhu cầu dinh dưỡng theo độ tuổi.'},
+ {id:'tt45',nhom:'Nuôi dưỡng – Y tế',hl:'Ban hành 31/12/2021',so:'Thông tư 45/2021/TT-BGDĐT',ten:'Xây dựng trường học an toàn, phòng chống tai nạn thương tích trong cơ sở GDMN',lam:'Tự đánh giá tiêu chí an toàn, kế hoạch phòng chống tai nạn thương tích, kiểm tra định kì.'},
+ {id:'qd1246',nhom:'Nuôi dưỡng – Y tế',hl:'Ban hành 2017',so:'Quyết định 1246/QĐ-BYT',ten:'Hướng dẫn thực hiện chế độ kiểm thực 3 bước và lưu mẫu thức ăn',lam:'Chuẩn hóa sổ kiểm thực 3 bước, lưu mẫu thức ăn; phân công người thực hiện trong ma trận RACI bán trú.'},
+ {id:'nd30',nhom:'Văn thư – CĐS',hl:'Ban hành 05/3/2020',so:'Nghị định 30/2020/NĐ-CP',ten:'Về công tác văn thư',lam:'Chuẩn thể thức văn bản đi; quản lí văn bản đến; kí số văn bản điện tử.'}
+];
+
+const CONGCU = [
+ {id:'andanh',chu:'Ẩ',mau:'#FF8A65',ten:'Ẩn danh hóa dữ liệu',mo:'Dán bảng từ Excel/Sheets, xóa hoặc mã hóa cột tên trẻ, phụ huynh trước khi đưa vào AI. Bảng trả về giữ nguyên trên máy.',ai:'HT · Hiệu phó · CV'},
+ {id:'khauphan',chu:'🥕',mau:'#4DBFA8',ten:'Cân đối khẩu phần ăn',mo:'Nhập lượng đạm, béo, bột đường trong ngày ở trường – tính năng lượng và tỉ lệ P:L:G, so với mức khuyến nghị theo độ tuổi.',ai:'Hiệu phó · Y tế'},
+ {id:'tienan',chu:'₫',mau:'#FFC94D',ten:'Tính tiền ăn & hoàn trả',mo:'Tính tổng tiền ăn phải thu trong tháng, tiền hoàn trả ngày trẻ nghỉ có báo trước, đối chiếu khi thu không tiền mặt.',ai:'Kế toán · Hiệu phó'},
+ {id:'raci',chu:'R',mau:'#9B87E8',ten:'Ma trận RACI',mo:'Phân công ai làm – ai chịu trách nhiệm – ai được hỏi ý kiến – ai được báo; tự cảnh báo khi thiếu hoặc thừa người chịu trách nhiệm.',ai:'HT · Hiệu phó'},
+ {id:'thuvien',chu:'📚',mau:'#5AB4E8',ten:'Thư viện '+CAULENH.length+' câu lệnh',mo:'Soạn sẵn theo vai trò: điền vài ô, câu lệnh tự hoàn chỉnh để dán vào Gemini.',ai:'Mọi vai trò'}
+];
+
+const KHOAHOC = [
+ {ngay:'Ngày 1 · Mục 3–4',ten:'Năng lực số, Big Data & quản trị hiện đại',mo:'Tự đánh giá năng lực số · Kết nối gia đình qua Zalo OA · Quản trị sự thay đổi & RACI',mau:'#FF8A65',labs:[
+   ['Tự đánh giá năng lực số','Lập phiếu tự đánh giá năng lực số của CBQL trên Google Forms theo khung năng lực số.'],
+   ['Kênh kết nối gia đình','Thiết kế quy trình đăng thực đơn, thông báo sức khỏe, nề nếp lên Zalo OA của trường.'],
+   ['Quy chế hình ảnh trẻ','Soạn quy định chụp, đăng ảnh trẻ và phiếu đồng ý của cha mẹ (dùng câu lệnh mẫu).'],
+   ['Infographic 3 trụ cột','Làm infographic 3 trụ cột CĐS mầm non trên Canva: quản trị số – tương tác gia đình – hỗ trợ giáo viên.'],
+   ['Ma trận RACI bán trú','Lập ma trận RACI quy trình khẩu phần ăn bán trú bằng công cụ RACI.'],
+   ['Kế hoạch ADKAR','Xây dựng kế hoạch 4 tuần hỗ trợ giáo viên ngại dùng phần mềm.']]},
+ {ngay:'Ngày 2 · Mục 5–6–7',ten:'Quản trị tinh gọn, dữ liệu & an toàn thông tin',mo:'Cây thư mục Drive · Form bán trú & y tế · Kanban sự kiện · Bảo vệ dữ liệu trẻ',mau:'#4DBFA8',labs:[
+   ['Cây thư mục Drive chuẩn','Dựng cây Chương trình giáo dục: Khối → Chủ đề → Tuần, phân quyền "Bị hạn chế".'],
+   ['Form báo ăn bán trú','Google Forms → Sheets tự tổng hợp sĩ số ăn bán trú hằng ngày theo lớp.'],
+   ['Form theo dõi sức khỏe','Form cân đo định kì theo lớp (mã trẻ, không ghi tên) và bảng tổng hợp theo khối.'],
+   ['Kanban Ngày hội','Bảng Kanban chuẩn bị Ngày hội/Lễ hội cho trẻ (việc – bộ phận – hạn).'],
+   ['Bật xác thực 2 bước','Bật xác thực 2 bước cho tài khoản Google dùng thực hành.'],
+   ['Ẩn danh hóa dữ liệu','Thực hành ẩn danh bảng danh sách lớp mẫu bằng công cụ Ẩn danh hóa.']]},
+ {ngay:'Ngày 3 · Mục 8',ten:'AI toàn diện, Notebook, Dashboard & AI Skills',mo:'Thư viện 10 câu lệnh mầm non · Sổ tay pháp lí Gemini Notebook · Dashboard chuyên cần – dinh dưỡng',mau:'#5AB4E8',labs:[
+   ['Viết câu lệnh R-C-T-I-F','Viết 2 câu lệnh chuẩn 5 thành phần cho công việc của mình và chạy thử trên Gemini.'],
+   ['Thư viện 10 câu lệnh','Hoàn thiện 10 câu lệnh mầm non: bán trú, thực đơn, kế hoạch chủ đề, thông báo phụ huynh…'],
+   ['Sổ tay pháp lí','Tạo sổ tay Gemini Notebook từ văn bản pháp quy mầm non; hỏi – đáp có trích dẫn.'],
+   ['Kiểm thử văn phong','Tinh chỉnh câu lệnh để có văn phong ấm áp, sư phạm khi viết cho phụ huynh.'],
+   ['Dashboard tổng hợp','Dashboard Looker Studio: chuyên cần và tình trạng dinh dưỡng theo khối (dữ liệu đã ẩn danh).'],
+   ['App bằng Google AI Studio','Dựng app "Giáo án & Học liệu theo Khối" liên kết thư mục Drive.']]},
+ {ngay:'Ngày 4 · Mục 9 + Workshop',ten:'Trường học thông minh & Đề án thu hoạch',mo:'Trường mầm non thông minh không lạm dụng màn hình · Phiếu dự giờ số · Đề án CĐS 2026–2030',mau:'#9B87E8',labs:[
+   ['Đánh giá 4 trụ cột','Đánh giá thực trạng 4 trụ cột trường học thông minh tại đơn vị; chọn trụ cột ưu tiên.'],
+   ['Phiếu dự giờ số','Hiệu chỉnh phiếu dự giờ hoạt động có ứng dụng CNTT phù hợp mầm non.'],
+   ['Đề cương Đề án','Lập đề cương Kế hoạch CĐS & AI 2026–2030 theo 6 mục chuẩn.'],
+   ['Portfolio 7 sản phẩm','Đóng gói đủ 7 sản phẩm thực hành nộp lên hệ thống học tập.'],
+   ['Trình bày & phản biện','Trình bày đề án, demo nhanh sản phẩm, nhận phản biện chéo.']]}
+];
+
+const QUYTAC = [
+ ['🚫','Không đưa dữ liệu thật của trẻ','Không nhập họ tên, ngày sinh, địa chỉ, số điện thoại phụ huynh, cân nặng – bệnh lí – dị ứng của trẻ vào AI. Dữ liệu trẻ em cần sự đồng ý của cha mẹ theo quy định bảo vệ dữ liệu cá nhân.'],
+ ['🎭','Ẩn danh hóa trước','Thay tên bằng mã (Trẻ 01, Trẻ 02…), xóa cột định danh; gộp theo lớp, khối khi phân tích số liệu.'],
+ ['📷','Không ảnh có mặt trẻ','Không tải ảnh có mặt trẻ lên công cụ AI. Học liệu dùng tranh vẽ, ảnh đồ dùng, ảnh minh họa.'],
+ ['🔍','Kiểm chứng mọi trích dẫn','Số hiệu văn bản, điều khoản, định lượng dinh dưỡng AI đưa ra phải đối chiếu văn bản gốc, phần mềm dinh dưỡng.'],
+ ['🧑‍🏫','Con người quyết định','AI chỉ soạn dự thảo. Người kí, người ban hành chịu trách nhiệm nội dung cuối cùng.'],
+ ['🔐','Tài khoản có xác thực 2 bước','Tài khoản Google dùng thực hành phải bật xác thực 2 bước; không dùng chung mật khẩu.'],
+ ['🧸','Mầm non không lạm dụng màn hình','Công nghệ phục vụ quản trị và giáo viên; trẻ học qua chơi, trải nghiệm thật, hạn chế tối đa thời gian màn hình.'],
+ ['📝','Ghi nhận việc dùng AI','Văn bản có sự hỗ trợ của AI nên lưu kèm câu lệnh đã dùng để rà soát, tái sử dụng.']
+];
+
+const FAQ = [
+ ['Dùng AI miễn phí nào là đủ?','Gemini (tài khoản Google), Google AI Studio, NotebookLM đều có bản miễn phí, đủ cho thực hành trong khóa học. Lưu ý: nội dung nhập vào bản miễn phí có thể được dùng để cải thiện sản phẩm, vì vậy tuyệt đối không nhập dữ liệu thật của trẻ.'],
+ ['Có được đưa sổ theo dõi trẻ, kết quả cân đo vào AI không?','Không đưa bản có tên trẻ. Chỉ đưa số liệu đã tổng hợp theo lớp, khối hoặc đã ẩn danh bằng công cụ Ẩn danh hóa.'],
+ ['Thực đơn AI gợi ý có dùng ngay được không?','Chỉ là gợi ý ban đầu. Nhân viên y tế phải tính lại trên phần mềm dinh dưỡng của trường, đối chiếu nhu cầu khuyến nghị theo độ tuổi và giá thực phẩm thực tế.'],
+ ['Trẻ mầm non có được dùng AI, màn hình không?','Định hướng chuyển đổi số cấp mầm non là không lạm dụng màn hình với trẻ. AI dành cho cán bộ quản lý, giáo viên chuẩn bị, quản lí; với trẻ ưu tiên hoạt động trải nghiệm thật.'],
+ ['Tiến độ, dữ liệu nhập vào công cụ lưu ở đâu?','Lưu ngay trên trình duyệt của thiết bị đang dùng (localStorage), không gửi về máy chủ. Đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ trở về ban đầu.']
+];
+
+/* ============ TIỆN ÍCH ============ */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const luu = (k,v)=>{try{localStorage.setItem('tlmn_'+k,JSON.stringify(v))}catch(e){}};
+const doc = (k,d)=>{try{const v=localStorage.getItem('tlmn_'+k);return v?JSON.parse(v):d}catch(e){return d}};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('hien');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('hien'),1800)}
+async function chep(t){try{await navigator.clipboard.writeText(t);toast('Đã sao chép ✓')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Đã sao chép ✓')}catch(x){toast('Hãy bôi đen và sao chép thủ công')}a.remove()}}
+
+/* ============ ĐIỀU HƯỚNG ============ */
+let vaiHienTai = doc('vai','ht'); if(!VAI[vaiHienTai]) vaiHienTai='ht';
+function di(view,opt){
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
+  document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.go===view));
+  if(view==='tools'){ if(opt&&opt.tool) moCongCu(opt.tool); else {$('#tools-list').style.display='';$('#tool-detail').style.display='none'} }
+  if(view==='prompts') veThuVien(opt&&opt.prompt, opt&&opt.q);
+  if(view==='docs' && opt && opt.doc){ setTimeout(()=>{const e=document.getElementById('vb-'+opt.doc);if(e){e.scrollIntoView({block:'center'});e.style.borderColor='var(--cam)'}},50) }
+  window.scrollTo({top:0});
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){e.preventDefault();di(g.dataset.go)}
+});
+function moLienKet(k){const [t,id]=k.split(':'); if(t==='p')di('prompts',{prompt:id}); else if(t==='t')di('tools',{tool:id}); else di('docs',{doc:id})}
+
+/* ============ TỔNG QUAN ============ */
+function veVaiTro(){
+  $('#vaitro').innerHTML=Object.entries(VAI).map(([k,v])=>`<option value="${k}" ${k===vaiHienTai?'selected':''}>${v.ten}</option>`).join('');
+  $('#chonvai').innerHTML=Object.entries(VAI).map(([k,v])=>`<button data-vai="${k}" class="${k===vaiHienTai?'on':''}">${v.ten}</button>`).join('');
+  $('#dsviec').innerHTML=BANLAMVIEC[vaiHienTai].map((v,i)=>`<div class="viec" data-lk="${v[2]}"><span class="so" style="background:${MAU[i%6]}">${i+1}</span><span><b>${esc(v[0])}</b><small>${v[1]}</small></span><span class="mo">Mở →</span></div>`).join('');
+}
+$('#vaitro').addEventListener('change',e=>{vaiHienTai=e.target.value;luu('vai',vaiHienTai);veVaiTro()});
+$('#chonvai').addEventListener('click',e=>{const b=e.target.closest('[data-vai]');if(!b)return;vaiHienTai=b.dataset.vai;luu('vai',vaiHienTai);veVaiTro()});
+$('#dsviec').addEventListener('click',e=>{const v=e.target.closest('[data-lk]');if(v)moLienKet(v.dataset.lk)});
+
+function veHomNay(){
+  const d=new Date(), thu=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][d.getDay()];
+  const bd=new Date(d.getMonth()>=7?d.getFullYear():d.getFullYear()-1,8,5);
+  const tuan=Math.max(1,Math.floor((d-bd)/(7*864e5))+1);
+  $('#homnay').innerHTML=`<span class="o">📅 ${thu}, ${d.toLocaleDateString('vi-VN')}</span><span class="o">🗓️ Tuần ${tuan} của năm học</span>`;
+}
+
+function theVB(v){return `<div class="the vb" id="vb-${v.id}"><div class="hl">${esc(v.hl)}</div><h3>${esc(v.so)}</h3><p>${esc(v.ten)}</p><div class="canlam"><b>Việc cần làm:</b> ${esc(v.lam)}</div><a class="goc" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(v.so+' '+v.ten)}">Tìm văn bản gốc ↗</a></div>`}
+function theCC(c){return `<div class="the cc" data-tool="${c.id}"><div class="chu" style="background:${c.mau}22;color:${c.mau}">${c.chu}</div><h3>${esc(c.ten)}</h3><p>${esc(c.mo)}</p><div class="ai">${esc(c.ai)}</div></div>`}
+function tienDo(i){const xong=doc('lab',{});const n=KHOAHOC[i].labs.filter((_,j)=>xong[i+'-'+j]).length;return [n,KHOAHOC[i].labs.length]}
+function theNgay(k,i,chiTiet){
+  const [n,t]=tienDo(i);
+  let h=`<div class="the ngay" style="border-top-color:${k.mau}"><div class="hl" style="color:${k.mau}">${esc(k.ngay)}</div><h3>${esc(k.ten)}</h3><p>${esc(k.mo)}</p><div class="thanh"><i style="width:${t?n/t*100:0}%"></i></div><small style="font-weight:800;color:var(--nhat)">${n}/${t} bài lab đã làm</small>`;
+  if(chiTiet){h+='<div style="margin-top:10px">'+k.labs.map((l,j)=>`<label class="lab"><input type="checkbox" data-lab="${i}-${j}" ${doc('lab',{})[i+'-'+j]?'checked':''}><span><b>Lab ${j+1}. ${esc(l[0])}</b><small>${esc(l[1])}</small></span></label>`).join('')+'</div>'}
+  return h+'</div>';
+}
+function veKhoaHoc(){
+  $('#kh-noibat').innerHTML=KHOAHOC.map((k,i)=>theNgay(k,i,false).replace('class="the ngay"','class="the ngay cc" data-go="course"')).join('');
+  $('#kh-tatca').innerHTML=KHOAHOC.map((k,i)=>theNgay(k,i,true)).join('');
+}
+$('#kh-tatca').addEventListener('change',e=>{const c=e.target.closest('[data-lab]');if(!c)return;const x=doc('lab',{});x[c.dataset.lab]=c.checked;luu('lab',x);veKhoaHoc();if(c.checked)toast('Giỏi quá! 🌟')});
+$('#xoa-tiendo').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.hoi){luu('lab',{});veKhoaHoc();b.textContent='Làm lại từ đầu';delete b.dataset.hoi;toast('Đã xóa tiến độ')}else{b.dataset.hoi=1;b.textContent='Bấm lần nữa để xóa';setTimeout(()=>{b.textContent='Làm lại từ đầu';delete b.dataset.hoi},3000)}});
+
+function theQT(q){return `<div class="the qt"><div class="bieu">${q[0]}</div><h3>${esc(q[1])}</h3><p>${esc(q[2])}</p></div>`}
+
+let locVB='Tất cả';
+function veVanBan(){
+  $('#loc-vb').innerHTML=NHOM_VB.map(n=>`<button class="${n===locVB?'on':''}" data-n="${n}">${n}</button>`).join('');
+  $('#vb-tatca').innerHTML=VANBAN.filter(v=>locVB==='Tất cả'||v.nhom===locVB).map(theVB).join('');
+}
+$('#loc-vb').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){locVB=b.dataset.n;veVanBan()}});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tool]');if(t)di('tools',{tool:t.dataset.tool})});
+
+/* ============ THƯ VIỆN CÂU LỆNH ============ */
+let locCL='Tất cả', clDangChon=null, giaTriO=doc('o',{});
+function veThuVien(id,q){
+  if(id) clDangChon=id;
+  const tu=(q!==undefined?q:$('#timkiem').value||'').trim().toLowerCase();
+  $('#loc-cl').innerHTML=NHOM_CL.map(n=>`<button class="${n===locCL?'on':''}" data-n="${n}">${n}</button>`).join('');
+  const ds=CAULENH.filter(c=>(locCL==='Tất cả'||c.nhom===locCL)&&(!tu||(c.ten+' '+c.text).toLowerCase().includes(tu)));
+  if(!clDangChon||!CAULENH.find(c=>c.id===clDangChon)) clDangChon=(ds[0]||CAULENH[0]).id;
+  $('#ds-cl').innerHTML=ds.length?ds.map(c=>`<div class="cl-muc ${c.id===clDangChon?'on':''}" data-cl="${c.id}"><b>${esc(c.ten)}</b><small>${esc(c.nhom)} · ${c.vai.map(v=>VAI[v].ten).join(', ')}</small></div>`).join(''):'<p style="color:var(--nhat)">Không tìm thấy câu lệnh phù hợp.</p>';
+  veChiTietCL();
+}
+function veChiTietCL(){
+  const c=CAULENH.find(x=>x.id===clDangChon); if(!c)return;
+  const o=[...new Set([...c.text.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]))].filter(x=>!x.startsWith('cần bổ sung'));
+  $('#chitiet-cl').innerHTML=`<span class="nhan">${esc(c.nhom)}</span><h2 style="font-size:26px;margin:8px 0 4px">${esc(c.ten)}</h2><small style="color:var(--nhat)">Phù hợp: ${c.vai.map(v=>VAI[v].ten).join(', ')}</small>
+   ${o.length?`<div class="o-dien">${o.map(x=>`<div><label>${esc(x)}</label><input data-o="${esc(x)}" value="${esc(giaTriO[x]||'')}" placeholder="${esc(x)}"></div>`).join('')}</div>`:''}
+   <pre class="cau-lenh" id="cl-xem"></pre>
+   <div class="hang"><button class="nut cam" id="chep-cl">📋 Sao chép câu lệnh</button><a class="nut trang" href="https://gemini.google.com/app" target="_blank" rel="noopener">Mở Gemini ↗</a></div>
+   <div class="ghichu">💡 Ô nào chưa điền sẽ giữ nguyên trong ngoặc vuông. Không điền tên trẻ, tên phụ huynh, số điện thoại vào câu lệnh.</div>`;
+  capNhatCL();
+}
+function ketQuaCL(html){
+  const c=CAULENH.find(x=>x.id===clDangChon);
+  return c.text.replace(/\[([^\]]+)\]/g,(m,k)=>{const v=(giaTriO[k]||'').trim();return v?(html?esc(v):v):(html?`<mark>[${esc(k)}]</mark>`:m)}).replace(/^/,'');
+}
+function capNhatCL(){
+  const c=CAULENH.find(x=>x.id===clDangChon);
+  const parts=c.text.split(/(\[[^\]]+\])/g).map(p=>{const m=p.match(/^\[([^\]]+)\]$/);if(!m)return esc(p);const v=(giaTriO[m[1]]||'').trim();return v?`<b>${esc(v)}</b>`:`<mark>${esc(p)}</mark>`});
+  $('#cl-xem').innerHTML=parts.join('');
+}
+$('#loc-cl').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){locCL=b.dataset.n;clDangChon=null;veThuVien()}});
+$('#ds-cl').addEventListener('click',e=>{const m=e.target.closest('[data-cl]');if(m){clDangChon=m.dataset.cl;veThuVien();if(innerWidth<900)$('#chitiet-cl').scrollIntoView({behavior:'smooth'})}});
+$('#chitiet-cl').addEventListener('input',e=>{const i=e.target.closest('[data-o]');if(i){giaTriO[i.dataset.o]=i.value;luu('o',giaTriO);capNhatCL()}});
+$('#chitiet-cl').addEventListener('click',e=>{if(e.target.closest('#chep-cl'))chep(ketQuaCL(false))});
+$('#timkiem').addEventListener('input',e=>{di('prompts',{q:e.target.value})});
+
+/* ============ CÔNG CỤ ============ */
+function khungCC(id,noiDung){
+  const c=CONGCU.find(x=>x.id===id);
+  return `<button class="quaylai" data-go="tools">← Tất cả công cụ</button><div class="the"><div style="display:flex;gap:14px;align-items:center;margin-bottom:10px"><div class="chu" style="width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:800;background:${c.mau}22;color:${c.mau}">${c.chu}</div><div><h2 style="font-size:28px">${esc(c.ten)}</h2><small style="color:var(--nhat)">${esc(c.mo)}</small></div></div>${noiDung}</div>`;
+}
+function moCongCu(id){
+  if(id==='thuvien'){di('prompts');return}
+  $('#tools-list').style.display='none';const d=$('#tool-detail');d.style.display='';
+  d.innerHTML=khungCC(id,({andanh:ccAnDanh,khauphan:ccKhauPhan,tienan:ccTienAn,raci:ccRaci}[id])());
+  ({andanh:ganAnDanh,khauphan:ganKhauPhan,tienan:ganTienAn,raci:ganRaci}[id])();
+}
+
+/* --- Ẩn danh --- */
+function ccAnDanh(){return `<p>Bước 1: Dán bảng (bôi đen trong Excel/Google Sheets rồi dán, dòng đầu là tiêu đề cột).</p>
+<textarea id="ad-vao" placeholder="Họ và tên	Ngày sinh	Lớp	Cân nặng (kg)	SĐT phụ huynh
+Nguyễn Văn A	12/03/2021	Mầm 1	15,2	0912…"></textarea>
+<div class="hang"><button class="nut trang nho" id="ad-doc">Đọc bảng</button><button class="nut trang nho" id="ad-mau">Dùng bảng mẫu</button></div>
+<div id="ad-cot"></div><div id="ad-ra"></div>
+<div class="ghichu">🔒 Bảng chỉ xử lí trên máy của thầy/cô. Lưu bảng đối chiếu mã (nếu cần) ở nơi an toàn, không gửi kèm cho AI.</div>`}
+let adBang=null;
+function ganAnDanh(){
+  $('#ad-mau').onclick=()=>{$('#ad-vao').value='Họ và tên\tNgày sinh\tLớp\tCân nặng (kg)\tChiều cao (cm)\tSĐT phụ huynh\nNguyễn Minh An\t12/03/2021\tMầm 1\t15,2\t101\t0912000001\nTrần Bảo Ngọc\t05/07/2021\tMầm 1\t14,1\t98\t0912000002\nLê Gia Huy\t21/11/2020\tChồi 2\t17,8\t108\t0912000003';$('#ad-doc').click()};
+  $('#ad-doc').onclick=()=>{
+    const t=$('#ad-vao').value.trim(); if(!t){toast('Chưa có dữ liệu');return}
+    const tach=t.includes('\t')?'\t':(t.includes(';')?';':',');
+    adBang=t.split(/\r?\n/).map(r=>r.split(tach));
+    const tdn=/tên|họ|sđt|điện thoại|địa chỉ|ngày sinh|phụ huynh|cha|mẹ|email|cccd|định danh/i;
+    $('#ad-cot').innerHTML=`<p style="margin-top:16px">Bước 2: Chọn cách xử lí từng cột (em đã đề xuất sẵn cột có thông tin định danh).</p><div class="cuon"><table class="bang"><tr><th>Cột</th><th>Giữ nguyên</th><th>Thay bằng mã</th><th>Xóa cột</th></tr>${adBang[0].map((h,i)=>{const nd=tdn.test(h);const m=nd&&/tên|họ/i.test(h)?'ma':(nd?'xoa':'giu');return `<tr><td>${esc(h)}</td>${['giu','ma','xoa'].map(x=>`<td><input type="radio" name="c${i}" value="${x}" ${m===x?'checked':''}></td>`).join('')}</tr>`}).join('')}</table></div><div class="hang"><label class="truong">Tiền tố mã<input id="ad-tt" value="Trẻ "></label><button class="nut cam" id="ad-chay">Ẩn danh hóa</button></div>`;
+    $('#ad-chay').onclick=chayAnDanh;
+  };
+}
+function chayAnDanh(){
+  const cach=adBang[0].map((_,i)=>(document.querySelector(`input[name="c${i}"]:checked`)||{}).value||'giu');
+  const tt=$('#ad-tt').value; const maMap={}; let dem=0;
+  const ra=adBang.map((r,ri)=>r.map((o,i)=>{if(ri===0||cach[i]!=='ma')return o;const k=o.trim();if(!maMap[k])maMap[k]=tt+String(++dem).padStart(2,'0');return maMap[k]}).filter((_,i)=>cach[i]!=='xoa'));
+  const tsv=ra.map(r=>r.join('\t')).join('\n');
+  $('#ad-ra').innerHTML=`<p style="margin-top:16px">Bước 3: Bảng đã ẩn danh – sao chép rồi dán vào AI.</p><div class="cuon"><table class="bang">${ra.slice(0,12).map((r,i)=>`<tr>${r.map(o=>i?`<td>${esc(o)}</td>`:`<th>${esc(o)}</th>`).join('')}</tr>`).join('')}</table></div>${ra.length>12?`<small>… và ${ra.length-12} dòng nữa</small>`:''}<div class="hang"><button class="nut cam" id="ad-chep">📋 Sao chép bảng</button></div>`;
+  $('#ad-chep').onclick=()=>chep(tsv);
+}
+
+/* --- Khẩu phần --- */
+const CHUAN={nt:{ten:'Nhà trẻ (24–36 tháng)',kcal:[600,651],P:[13,20],L:[30,40],G:[40,55]},mg:{ten:'Mẫu giáo (3–6 tuổi)',kcal:[615,726],P:[13,20],L:[25,35],G:[52,60]}};
+function ccKhauPhan(){return `<p>Nhập tổng lượng chất sinh năng lượng <b>trung bình 1 trẻ/ngày tại trường</b> (lấy từ phần mềm tính khẩu phần hoặc sổ tính ăn).</p>
+<div class="hang"><label class="truong">Độ tuổi<select id="kp-tuoi"><option value="nt">Nhà trẻ (24–36 tháng)</option><option value="mg" selected>Mẫu giáo (3–6 tuổi)</option></select></label>
+<label class="truong">Chất đạm – Protein (g)<input id="kp-p" type="number" min="0" step="0.1" value="26"></label>
+<label class="truong">Chất béo – Lipid (g)<input id="kp-l" type="number" min="0" step="0.1" value="22"></label>
+<label class="truong">Bột đường – Glucid (g)<input id="kp-g" type="number" min="0" step="0.1" value="95"></label></div>
+<div class="kq" id="kp-kq"></div>
+<div class="ghichu">📖 Mức tham chiếu dùng trong công cụ (năng lượng tại trường và tỉ lệ P:L:G) lấy theo nhu cầu khuyến nghị trong Chương trình Giáo dục mầm non hiện hành. Thầy/cô <b>đối chiếu lại với văn bản gốc</b> và phần mềm dinh dưỡng của trường trước khi sử dụng chính thức. Cách tính: 1 g đạm = 4 kcal, 1 g béo = 9 kcal, 1 g bột đường = 4 kcal.</div>`}
+function ganKhauPhan(){
+  const tinh=()=>{
+    const c=CHUAN[$('#kp-tuoi').value],P=+$('#kp-p').value||0,L=+$('#kp-l').value||0,G=+$('#kp-g').value||0;
+    const k=P*4+L*9+G*4, pp=k?P*4/k*100:0, pl=k?L*9/k*100:0, pg=k?G*4/k*100:0;
+    const o=(ten,gt,dv,[a,b])=>{const ok=gt>=a&&gt<=b;return `<div class="o"><small>${ten}</small><b class="${ok?'dat':'chuadat'}">${gt.toFixed(dv==='kcal'?0:1)} ${dv}</b><small>Khuyến nghị ${a}–${b} ${dv} · ${ok?'✅ Đạt':(gt<a?'⬇️ Thấp':'⬆️ Cao')}</small></div>`};
+    $('#kp-kq').innerHTML=o('Năng lượng tại trường',k,'kcal',c.kcal)+o('Tỉ lệ đạm (P)',pp,'%',c.P)+o('Tỉ lệ béo (L)',pl,'%',c.L)+o('Tỉ lệ bột đường (G)',pg,'%',c.G);
+  };
+  ['kp-tuoi','kp-p','kp-l','kp-g'].forEach(i=>$('#'+i).addEventListener('input',tinh));tinh();
+}
+
+/* --- Tiền ăn --- */
+function ccTienAn(){return `<div class="hang">
+<label class="truong">Số trẻ đăng kí ăn<input id="ta-tre" type="number" min="0" value="30"></label>
+<label class="truong">Số ngày ăn trong tháng<input id="ta-ngay" type="number" min="0" value="21"></label>
+<label class="truong">Tiền ăn 1 ngày (đồng)<input id="ta-gia" type="number" min="0" step="1000" value="30000"></label>
+<label class="truong">Tổng ngày nghỉ có báo trước<input id="ta-nghi" type="number" min="0" value="18"></label>
+<label class="truong">Số trẻ thuộc diện hỗ trợ ăn trưa<input id="ta-hotro" type="number" min="0" value="0"></label>
+<label class="truong">Mức hỗ trợ/trẻ/tháng (đồng)<input id="ta-muc" type="number" min="0" step="1000" value="360000"></label></div>
+<div class="kq" id="ta-kq"></div>
+<div class="ghichu">💡 "Tổng ngày nghỉ có báo trước" là tổng cộng số ngày nghỉ của tất cả trẻ trong tháng (ví dụ 6 trẻ, mỗi trẻ nghỉ 3 ngày = 18). <br>⚠️ <b>Hỗ trợ ăn trưa không áp dụng cho mọi trẻ.</b> Theo Nghị định 277/2025/NĐ-CP, chỉ trẻ 3–5 tuổi thuộc diện quy định (ví dụ: sống ở xã, thôn đặc biệt khó khăn; hộ nghèo, cận nghèo; không có nguồn nuôi dưỡng; con người có công…) được hỗ trợ 360.000 đ/tháng, tối đa 9 tháng/năm học. Trường không có trẻ thuộc diện này thì để ô "Số trẻ thuộc diện hỗ trợ" bằng 0. Đối chiếu danh sách đã được UBND cấp xã phê duyệt và quy định của địa phương. Kết quả dùng để đối chiếu nhanh, số liệu chính thức lấy từ phần mềm kế toán.</div>`}
+function ganTienAn(){
+  const f=n=>Math.round(n).toLocaleString('vi-VN')+' đ';
+  const tinh=()=>{const t=+$('#ta-tre').value||0,n=+$('#ta-ngay').value||0,g=+$('#ta-gia').value||0,ng=+$('#ta-nghi').value||0,h=+$('#ta-hotro').value||0,m=+$('#ta-muc').value||0;
+    const tong=t*n*g, hoan=ng*g, thuc=tong-hoan, ht=h*m, ph=Math.max(0,thuc-ht), suat=t*n-ng;
+    $('#ta-kq').innerHTML=[['Tổng tiền ăn theo đăng kí',f(tong)],['Hoàn trả ngày nghỉ',f(hoan)],['Tiền ăn thực tế',f(thuc)],['Ngân sách hỗ trợ ăn trưa',f(ht)],['Phụ huynh cần nộp (tổng)',f(ph)],['Tổng số suất ăn thực tế',suat.toLocaleString('vi-VN')+' suất'],['Bình quân 1 trẻ',t?f(ph/t):'—']].map(x=>`<div class="o"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')};
+  ['ta-tre','ta-ngay','ta-gia','ta-nghi','ta-hotro','ta-muc'].forEach(i=>$('#'+i).addEventListener('input',tinh));tinh();
+}
+
+/* --- RACI --- */
+const VAI_RACI=['BGH','Kế toán','Y tế','Bếp','GVMN'];
+const MAU_RACI={
+ bantru:{ten:'Quản lí khẩu phần ăn bán trú',hang:[['Xây dựng thực đơn tuần, tính khẩu phần trên phần mềm','A','C','R','C','I'],['Điểm danh, báo sĩ số ăn trước 8h30','A','I','I','I','R'],['Tổng hợp suất ăn, lập phiếu kê chợ','A','R','C','C','–'],['Kiểm thực bước 1: giao nhận thực phẩm','A','I','R','R','–'],['Chế biến, chia ăn theo định lượng','A','–','C','R','I'],['Lưu mẫu thức ăn đủ 24 giờ','A','–','R','R','–'],['Công khai thực đơn cho phụ huynh','A','C','R','–','I'],['Quyết toán tiền ăn cuối tháng','A','R','C','–','I']]},
+ hocphi:{ten:'Thu tiền không dùng tiền mặt',hang:[['Thông báo các khoản thu, mức thu','A','R','–','–','I'],['Lập bảng thu theo từng trẻ','A','R','–','–','C'],['Phát hành thông báo kèm mã QR','A','R','–','–','I'],['Nhắc, hỗ trợ phụ huynh chuyển khoản','A','C','–','–','R'],['Đối soát sao kê, xuất biên lai điện tử','A','R','–','–','–'],['Hoàn trả tiền ăn ngày nghỉ, miễn giảm','A','R','–','I','C'],['Công khai tài chính','A','R','I','I','I']]},
+ trong:{ten:'Quy trình mới',hang:[['','–','–','–','–','–']]}
+};
+let raci=doc('raci',null)||JSON.parse(JSON.stringify(MAU_RACI.bantru));
+function ccRaci(){return `<div class="hang"><span style="font-weight:800">Mẫu có sẵn:</span><button class="nut trang nho" data-mau="bantru">Bán trú</button><button class="nut trang nho" data-mau="hocphi">Thu tiền không tiền mặt</button><button class="nut trang nho" data-mau="trong">Bảng trống</button></div>
+<label class="truong" style="max-width:520px">Tên quy trình<input id="rc-ten" style="width:100%"></label>
+<div class="cuon" style="margin-top:12px"><table class="bang" id="rc-bang"></table></div>
+<div class="hang"><button class="nut trang nho" id="rc-them">+ Thêm bước</button><button class="nut cam nho" id="rc-chep">📋 Sao chép sang Sheets</button></div>
+<div class="ghichu"><b>R</b> – người thực hiện · <b>A</b> – người chịu trách nhiệm cuối cùng (mỗi bước đúng 1 người) · <b>C</b> – được hỏi ý kiến trước · <b>I</b> – được thông báo sau. Có thể sửa tên cột vai trò ngay trong bảng.</div>`}
+function veRaci(){
+  $('#rc-ten').value=raci.ten;
+  if(!raci.vai) raci.vai=[...VAI_RACI];
+  $('#rc-bang').innerHTML=`<tr><th>Bước công việc</th>${raci.vai.map((v,i)=>`<th><input data-vai="${i}" value="${esc(v)}" style="width:90px;text-align:center;font-weight:800"></th>`).join('')}<th>Kiểm tra</th><th></th></tr>`+
+   raci.hang.map((h,r)=>{const a=h.slice(1).filter(x=>x==='A').length,rr=h.slice(1).filter(x=>x==='R').length;
+     const kt=a!==1?`<span class="canh loi">${a?'Thừa A':'Thiếu A'}</span>`:(rr<1?'<span class="canh loi">Thiếu R</span>':'<span class="canh tot">Hợp lệ</span>');
+     return `<tr><td><input data-buoc="${r}" value="${esc(h[0])}" placeholder="Nhập bước công việc"></td>${h.slice(1).map((x,c)=>`<td><select data-o="${r}-${c}" class="${x}">${['–','R','A','C','I'].map(k=>`<option ${k===x?'selected':''}>${k}</option>`).join('')}</select></td>`).join('')}<td>${kt}</td><td><button class="nut trang nho" data-xoa="${r}" title="Xóa bước">✕</button></td></tr>`}).join('');
+  luu('raci',raci);
+}
+function ganRaci(){
+  veRaci();
+  document.querySelectorAll('[data-mau]').forEach(b=>b.onclick=()=>{raci=JSON.parse(JSON.stringify(MAU_RACI[b.dataset.mau]));raci.vai=[...VAI_RACI];veRaci()});
+  $('#rc-ten').oninput=e=>{raci.ten=e.target.value;luu('raci',raci)};
+  const bg=$('#rc-bang');
+  bg.addEventListener('change',e=>{const s=e.target.closest('select[data-o]');if(s){const[r,c]=s.dataset.o.split('-').map(Number);raci.hang[r][c+1]=s.value;veRaci()}});
+  bg.addEventListener('input',e=>{const b=e.target.closest('[data-buoc]');if(b){raci.hang[+b.dataset.buoc][0]=b.value;luu('raci',raci)}const v=e.target.closest('[data-vai]');if(v){raci.vai[+v.dataset.vai]=v.value;luu('raci',raci)}});
+  bg.addEventListener('click',e=>{const x=e.target.closest('[data-xoa]');if(x){raci.hang.splice(+x.dataset.xoa,1);veRaci()}});
+  $('#rc-them').onclick=()=>{raci.hang.push(['',...raci.vai.map(()=>'–')]);veRaci()};
+  $('#rc-chep').onclick=()=>chep([['Bước công việc',...raci.vai],...raci.hang].map(r=>r.join('\t')).join('\n'));
+}
+
+/* ============ KHỞI TẠO ============ */
+function khoiTao(){
+  veVaiTro(); veHomNay();
+  $('#vb-noibat').innerHTML=VANBAN.filter(v=>v.noibat).map(theVB).join('');
+  $('#cc-noibat').innerHTML=CONGCU.map(theCC).join('');
+  $('#cc-tatca').innerHTML=CONGCU.map(theCC).join('');
+  veKhoaHoc();
+  $('#qt-noibat').innerHTML=QUYTAC.slice(0,6).map(theQT).join('');
+  $('#qt-tatca').innerHTML=QUYTAC.map(theQT).join('');
+  $('#faq').innerHTML=FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+  veVanBan();
+}
+khoiTao();
+</script>
+</body>
+</html>
