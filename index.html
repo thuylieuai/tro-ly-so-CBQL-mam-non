@@ -165,6 +165,17 @@ textarea{width:100%;min-height:150px;border:2px solid var(--vien);border-radius:
 .cuon{overflow-x:auto}
 .quaylai{border:0;background:none;font-weight:800;color:var(--cam-dam);padding:0;margin-bottom:14px;font-size:15px}
 
+ol.buoc{list-style:none;counter-reset:b;margin:0;padding:0;display:grid;gap:10px}
+ol.buoc li{counter-increment:b;display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:start;background:var(--kem);border:2px solid var(--vien);border-radius:16px;padding:12px 14px}
+ol.buoc li::before{content:counter(b);width:32px;height:32px;border-radius:10px;background:var(--bac-ha);color:#fff;font-weight:800;display:grid;place-items:center}
+ol.buoc b{display:block}ol.buoc span{font-size:14px;color:var(--nhat)}
+ol.buoc em{font-style:normal;font-size:12px;font-weight:800;background:#fff;border:2px solid var(--vien);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.o-nho{border-radius:18px;padding:16px}.o-nho h3{font-size:18px;margin-bottom:6px}.o-nho ul{margin:0;padding-left:20px;font-size:14px}
+.thang{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.thang button{border:2px solid var(--vien);background:#fff;border-radius:14px;padding:8px 12px;font-weight:800;color:var(--muc);display:flex;flex-direction:column;align-items:center;min-width:84px}
+.thang button small{font-weight:700;color:var(--nhat);font-size:12px}
+.thang button.on{background:var(--cam);border-color:var(--cam);color:#fff}.thang button.on small{color:#fff}
+@media (max-width:600px){ol.buoc li{grid-template-columns:36px 1fr}ol.buoc em{grid-column:2;justify-self:start}}
 footer{background:var(--muc);color:#E9E4F7;padding:34px 0;margin-top:20px;font-size:14px}
 footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:24px}
 footer b{color:#fff;font-family:'Baloo 2';font-size:18px}
@@ -189,6 +200,10 @@ footer a{display:block;color:#FFD99A;text-decoration:none;cursor:pointer;margin-
     <a class="logo" data-go="home"><span class="bieu">🌱</span><span><b>Trợ lý số CBQL Mầm non</b><small>CĐS &amp; AI trong quản trị · cập nhật 01/12/2026</small></span></a>
     <nav class="menu" id="menu">
       <button data-go="home" class="on">Tổng quan</button>
+      <button data-go="process">Quy trình</button>
+      <button data-go="calendar">Lịch việc</button>
+      <button data-go="records">Hồ sơ</button>
+      <button data-go="campus">Phân hiệu</button>
       <button data-go="prompts">Câu lệnh AI</button>
       <button data-go="tools">Công cụ</button>
       <button data-go="docs">Văn bản</button>
@@ -228,6 +243,10 @@ footer a{display:block;color:#FFD99A;text-decoration:none;cursor:pointer;margin-
     </div>
   </div>
 
+  <div id="vtn"></div>
+  <div class="tieu-muc"><div><h2>🧭 Quy trình nghiệp vụ</h2><p>Các bước, người phụ trách, biểu mẫu và câu lệnh AI cho những việc quản lí thường gặp.</p></div><button class="nut trang nho" data-go="process">Xem 8 quy trình →</button></div>
+  <div class="luoi" id="qtr-noibat"></div>
+
   <div class="tieu-muc"><div><h2>📌 Văn bản cần lưu ý</h2><p>Những quy định ảnh hưởng trực tiếp đến công việc quản lý ở trường mầm non. Luôn đối chiếu văn bản gốc trước khi trích dẫn.</p></div><button class="nut trang nho" data-go="docs">Xem đủ danh mục →</button></div>
   <div class="luoi" id="vb-noibat"></div>
 
@@ -242,6 +261,45 @@ footer a{display:block;color:#FFD99A;text-decoration:none;cursor:pointer;margin-
 
   <div class="tieu-muc"><div><h2>💬 Câu hỏi thường gặp</h2></div></div>
   <div id="faq"></div>
+</section>
+
+<!-- QUY TRÌNH -->
+<section class="view" id="v-process">
+  <div id="qtr-list">
+    <div class="tieu-muc" style="margin-top:0"><div><h2>🧭 Quy trình nghiệp vụ</h2><p>Mỗi quy trình gồm: các bước theo thứ tự, vị trí phụ trách, biểu mẫu cần có, lỗi thường gặp và câu lệnh AI hỗ trợ.</p></div></div>
+    <div class="luoi" id="qtr-tatca"></div>
+  </div>
+  <div id="qtr-detail" style="display:none"></div>
+</section>
+
+<!-- LỊCH VIỆC -->
+<section class="view" id="v-calendar">
+  <div class="tieu-muc" style="margin-top:0"><div><h2>📆 Lịch việc theo tháng</h2><p>Việc trọng tâm của cán bộ quản lí trong năm học. Đây là gợi ý chung, điều chỉnh theo hướng dẫn nhiệm vụ năm học của địa phương. Tiến độ lưu trên trình duyệt.</p></div></div>
+  <div class="thang" id="lv-thang"></div>
+  <div class="the" id="lv-ds"></div>
+</section>
+
+<!-- HỒ SƠ -->
+<section class="view" id="v-records">
+  <div class="tieu-muc" style="margin-top:0"><div><h2>🗂️ Danh mục hồ sơ quản lí</h2><p>Bảng kiểm các loại hồ sơ thường có ở trường mầm non. Đối chiếu Điều lệ trường mầm non và quy định hiện hành; tích vào loại hồ sơ trường đã có.</p></div><div id="hs-tong" style="min-width:220px"></div></div>
+  <div id="hs-ds" style="display:grid;gap:18px"></div>
+  <div class="ghichu">🔒 Hồ sơ có thông tin cá nhân của trẻ, phụ huynh, cán bộ (danh sách trẻ, sức khỏe, người đón, hồ sơ nhân sự) phải phân quyền truy cập, không chia sẻ công khai, không đưa vào công cụ AI.</div>
+</section>
+
+<!-- PHÂN HIỆU -->
+<section class="view" id="v-campus">
+  <div class="tieu-muc" style="margin-top:0"><div><h2>🏫 Quản lí nhiều phân hiệu</h2><p>Dành cho trường sau sáp nhập: phân hiệu chính có Hiệu trưởng và Hiệu phó, mỗi phân hiệu còn lại có 1 Hiệu phó phụ trách.</p></div></div>
+  <div class="the"><h3 style="font-size:21px;margin-bottom:8px">1. Bảng phân công phụ trách phân hiệu</h3>
+    <div class="cuon"><table class="bang" id="dt-bang"></table></div>
+    <div class="hang"><button class="nut trang nho" id="dt-them">+ Thêm phân hiệu</button><button class="nut trang nho" id="dt-chep">📋 Sao chép bảng</button><button class="nut trang nho" id="dt-raci">Mở RACI mẫu nhiều phân hiệu →</button></div>
+    <small style="color:var(--nhat)">Dữ liệu mẫu ban đầu; thầy/cô sửa trực tiếp trong bảng, lưu trên máy này.</small></div>
+  <div class="the" style="margin-top:18px"><h3 style="font-size:21px;margin-bottom:8px">2. Báo cáo nhanh trong ngày</h3>
+    <p style="margin:0 0 10px;color:var(--nhat)">Hiệu phó từng phân hiệu nhập số liệu, công cụ tự soạn tin nhắn gửi nhóm Ban giám hiệu.</p>
+    <div class="luoi" id="bc-o"></div>
+    <pre class="cau-lenh" id="bc-ra" style="margin-top:14px"></pre>
+    <div class="hang"><button class="nut cam" id="bc-chep">📋 Sao chép báo cáo</button></div></div>
+  <div class="tieu-muc"><div><h2>3. Nguyên tắc điều hành nhiều phân hiệu</h2></div></div>
+  <div class="luoi" id="dt-nt"></div>
 </section>
 
 <!-- CÂU LỆNH -->
@@ -441,9 +499,9 @@ Yêu cầu: 6 mục: Căn cứ pháp lí (ghi [cần bổ sung số hiệu] nế
 ];
 
 const BANLAMVIEC = {
-  ht:[['Kế hoạch năm học của nhà trường','Câu lệnh','p:kh-namhoc'],['Rà soát thể thức trước khi kí','Câu lệnh','p:vb-raso'],['Ma trận RACI bán trú & học phí','Công cụ','t:raci'],['Thư xin ý kiến về ảnh trẻ','Câu lệnh','p:thu-anh'],['Luật Bảo vệ dữ liệu cá nhân','Văn bản','d:luat91']],
-  hp:[['Kế hoạch giáo dục chủ đề','Câu lệnh','p:kh-chude'],['Mục tiêu chủ đề nhánh','Câu lệnh','p:muctieu-nhanh'],['Cân đối khẩu phần dinh dưỡng','Công cụ','t:khauphan'],['Bảng kiểm thực 3 bước','Câu lệnh','p:kiemthuc'],['Tính tiền ăn & hoàn trả','Công cụ','t:tienan']],
-  cv:[['Kế hoạch kiểm tra các trường','Câu lệnh','p:kt-truong'],['Số liệu phổ cập 3–5 tuổi','Câu lệnh','p:bc-phocap'],['Nghị quyết phổ cập GDMN 3–5 tuổi','Văn bản','d:nq218'],['Phân tích dinh dưỡng toàn trường','Câu lệnh','p:pt-dinhduong'],['Ẩn danh hóa dữ liệu','Công cụ','t:andanh']]
+  ht:[['Kế hoạch năm học của nhà trường','Câu lệnh','p:kh-namhoc'],['Quy trình xử lí văn bản đến – đi','Quy trình','q:vanban'],['Quản lí nhiều phân hiệu','Phân hiệu','c:campus'],['Thư xin ý kiến về ảnh trẻ','Câu lệnh','p:thu-anh'],['Luật Bảo vệ dữ liệu cá nhân','Văn bản','d:luat91']],
+  hp:[['Kế hoạch giáo dục chủ đề','Câu lệnh','p:kh-chude'],['Báo cáo nhanh phân hiệu','Phân hiệu','c:campus'],['Cân đối khẩu phần dinh dưỡng','Công cụ','t:khauphan'],['Bảng kiểm thực 3 bước','Câu lệnh','p:kiemthuc'],['Quy trình xử lí nghi ngộ độc thực phẩm','Quy trình','q:ngodoc']],
+  cv:[['Kế hoạch kiểm tra các trường','Câu lệnh','p:kt-truong'],['Số liệu phổ cập 3–5 tuổi','Câu lệnh','p:bc-phocap'],['Nghị quyết phổ cập GDMN 3–5 tuổi','Văn bản','d:nq218'],['Kiểm tra sĩ số nhóm, lớp','Công cụ','t:siso'],['Quy trình tự đánh giá, kiểm định','Quy trình','q:kiemdinh']]
 };
 
 const NHOM_VB = ['Tất cả','Dữ liệu – An toàn','Chính sách','Tổ chức – Chương trình','Nuôi dưỡng – Y tế','Văn thư – CĐS'];
@@ -466,7 +524,9 @@ const CONGCU = [
  {id:'khauphan',chu:'🥕',mau:'#4DBFA8',ten:'Cân đối khẩu phần ăn',mo:'Nhập lượng đạm, béo, bột đường trong ngày ở trường – tính năng lượng và tỉ lệ P:L:G, so với mức khuyến nghị theo độ tuổi.',ai:'Hiệu phó · Y tế'},
  {id:'tienan',chu:'₫',mau:'#FFC94D',ten:'Tính tiền ăn & hoàn trả',mo:'Tính tổng tiền ăn phải thu trong tháng, tiền hoàn trả ngày trẻ nghỉ có báo trước, đối chiếu khi thu không tiền mặt.',ai:'Kế toán · Hiệu phó'},
  {id:'raci',chu:'R',mau:'#9B87E8',ten:'Ma trận RACI',mo:'Phân công ai làm – ai chịu trách nhiệm – ai được hỏi ý kiến – ai được báo; tự cảnh báo khi thiếu hoặc thừa người chịu trách nhiệm.',ai:'HT · Hiệu phó'},
- {id:'thuvien',chu:'📚',mau:'#5AB4E8',ten:'Thư viện '+CAULENH.length+' câu lệnh',mo:'Soạn sẵn theo vai trò: điền vài ô, câu lệnh tự hoàn chỉnh để dán vào Gemini.',ai:'Mọi vai trò'}
+ {id:'siso',chu:'👶',mau:'#F38BA8',ten:'Kiểm tra sĩ số nhóm, lớp',mo:'Nhập số trẻ từng nhóm, lớp – cảnh báo ngay nhóm, lớp vượt số trẻ tối đa theo Điều lệ trường mầm non, kể cả nhóm, lớp ghép.',ai:'HT · Hiệu phó · CV'},
+ {id:'hanvb',chu:'⏰',mau:'#E8673F',ten:'Sổ theo dõi hạn văn bản đến',mo:'Ghi văn bản có hạn xử lí, tự sắp xếp và tô màu văn bản quá hạn, sắp đến hạn để không bỏ sót.',ai:'HT · Hiệu phó · Văn thư'},
+ {id:'thuvien',chu:'📚',mau:'#5AB4E8',ten:'Thư viện câu lệnh',mo:'Soạn sẵn theo vai trò: điền vài ô, câu lệnh tự hoàn chỉnh để dán vào Gemini.',ai:'Mọi vai trò'}
 ];
 
 const KHOAHOC = [
@@ -518,6 +578,270 @@ const FAQ = [
  ['Tiến độ, dữ liệu nhập vào công cụ lưu ở đâu?','Lưu ngay trên trình duyệt của thiết bị đang dùng (localStorage), không gửi về máy chủ. Đổi máy hoặc xóa dữ liệu trình duyệt thì tiến độ trở về ban đầu.']
 ];
 
+
+/* ============ QUY TRÌNH NGHIỆP VỤ ============ */
+const QUYTRINH = [
+ {id:'vanban',bieu:'📨',mau:'#5AB4E8',ten:'Xử lí văn bản đến – đi',mo:'Tiếp nhận, vào sổ, trình, giao việc, theo dõi hạn và phát hành văn bản theo Nghị định 30/2020/NĐ-CP.',
+  phan:[
+   {ten:'A. Văn bản đến',buoc:[
+    ['Tiếp nhận','Văn thư nhận văn bản giấy hoặc điện tử (hệ thống quản lí văn bản, thư công vụ); kiểm tra tính hợp lệ, số trang, phụ lục.','Văn thư'],
+    ['Đăng kí văn bản đến','Vào sổ hoặc hệ thống: số đến, ngày đến, cơ quan gửi, số kí hiệu, trích yếu, độ khẩn, hạn xử lí (nếu có).','Văn thư'],
+    ['Trình','Trình Hiệu trưởng trong ngày; văn bản khẩn trình ngay.','Văn thư'],
+    ['Cho ý kiến chỉ đạo, giao việc','Ghi rõ người chủ trì, người phối hợp, hạn hoàn thành. Văn bản liên quan phân hiệu nào giao Hiệu phó phụ trách phân hiệu đó.','Hiệu trưởng'],
+    ['Chuyển giao','Chuyển văn bản cho người được giao; với văn bản điện tử, chuyển trên hệ thống để lưu vết.','Văn thư'],
+    ['Giải quyết, theo dõi, đôn đốc','Người được giao xử lí đúng hạn; văn thư theo dõi, nhắc việc khi gần đến hạn; báo cáo kết quả.','Người được giao · Văn thư'],
+    ['Lập hồ sơ, lưu trữ','Văn bản và kết quả xử lí được đưa vào hồ sơ công việc theo danh mục hồ sơ của trường.','Người được giao']]},
+   {ten:'B. Văn bản đi',buoc:[
+    ['Soạn thảo','Người được giao soạn dự thảo đúng thể thức (có thể dùng AI hỗ trợ, không đưa dữ liệu cá nhân).','Người được giao'],
+    ['Kiểm tra nội dung, thể thức','Người soạn tự rà soát; Hiệu phó hoặc người được phân công kiểm tra trước khi trình kí.','Hiệu phó'],
+    ['Kí ban hành','Hiệu trưởng kí (hoặc Hiệu phó kí thay theo phân công); ưu tiên kí số với văn bản điện tử.','Hiệu trưởng'],
+    ['Cấp số, ngày tháng, đăng kí','Văn thư cấp số theo hệ thống số chung của trường, ghi ngày ban hành, vào sổ văn bản đi.','Văn thư'],
+    ['Phát hành','Gửi đúng nơi nhận ghi trong văn bản, đúng thời hạn; đóng dấu hoặc kí số của cơ quan.','Văn thư'],
+    ['Lưu văn bản','Lưu bản gốc và bản điện tử; người soạn lưu vào hồ sơ công việc.','Văn thư · Người soạn']]}],
+  bieumau:['Sổ đăng kí văn bản đến','Sổ đăng kí văn bản đi','Phiếu giải quyết văn bản đến','Danh mục hồ sơ của trường'],
+  loi:['Không ghi hạn xử lí khi giao việc nên văn bản bị quên.','Phân hiệu nhận văn bản qua Zalo, không vào sổ chung.','Văn bản đi sai thể thức: thiếu nơi nhận, trích yếu dài, sai thẩm quyền kí.','Chỉ lưu trên máy cá nhân, không lập hồ sơ.'],
+  cl:`Vai trò: Bạn là trợ lí hành chính của hiệu trưởng trường mầm non.
+Bối cảnh: Trường có [số phân hiệu] phân hiệu, mỗi phân hiệu có 1 Hiệu phó phụ trách. Dưới đây là nội dung công văn cấp trên vừa nhận (đã bỏ thông tin cá nhân):
+[dán nội dung công văn]
+Nhiệm vụ: Tóm tắt công văn và đề xuất phân công.
+Yêu cầu: Nêu yêu cầu chính trong 3–5 dòng; lập bảng việc cần làm gồm: Việc – Người chủ trì (theo vị trí) – Phối hợp – Hạn hoàn thành – Sản phẩm; đánh dấu việc có hạn gấp; không tự thêm yêu cầu không có trong công văn.
+Định dạng: Tóm tắt + bảng.`},
+ {id:'tuyensinh',bieu:'🎒',mau:'#FF8A65',ten:'Tuyển sinh đầu năm',mo:'Từ điều tra trẻ trên địa bàn đến phân lớp và cập nhật cơ sở dữ liệu ngành.',
+  phan:[{ten:'Các bước',buoc:[
+    ['Nắm số trẻ trên địa bàn','Phối hợp UBND cấp xã, tổ dân phố rà soát số trẻ theo độ tuổi, đặc biệt trẻ 3–5 tuổi (mục tiêu phổ cập).','Hiệu trưởng · Hiệu phó'],
+    ['Xây dựng kế hoạch tuyển sinh','Căn cứ hướng dẫn của cấp có thẩm quyền tại địa phương: chỉ tiêu theo độ tuổi, địa bàn, thời gian, hồ sơ, phương thức (trực tuyến/trực tiếp).','Hiệu trưởng'],
+    ['Thông báo công khai','Niêm yết tại trường, các phân hiệu, trang thông tin, Zalo OA.','Hiệu phó'],
+    ['Tiếp nhận hồ sơ','Kiểm tra thông tin; hướng dẫn phụ huynh nộp trực tuyến; bảo mật dữ liệu cá nhân của trẻ.','Hội đồng tuyển sinh'],
+    ['Xét duyệt, công bố kết quả','Lập biên bản xét tuyển; báo cáo cấp trên theo quy định; công bố danh sách.','Hội đồng tuyển sinh'],
+    ['Phân nhóm, lớp','Đảm bảo sĩ số tối đa theo Điều lệ; cân đối giữa các phân hiệu.','Hiệu trưởng'],
+    ['Cập nhật dữ liệu','Nhập trẻ vào cơ sở dữ liệu ngành và phần mềm quản lí trẻ; lập danh sách trẻ thuộc diện chính sách.','Hiệu phó · Văn thư']]}],
+  bieumau:['Kế hoạch tuyển sinh','Quyết định thành lập Hội đồng tuyển sinh','Biên bản xét tuyển','Danh sách trẻ trúng tuyển theo nhóm, lớp'],
+  loi:['Nhận vượt sĩ số tối đa của nhóm, lớp.','Thu thập thông tin phụ huynh vượt quá mức cần thiết.','Không cập nhật kịp dữ liệu phổ cập.'],
+  cl:`Vai trò: Bạn là hiệu trưởng trường mầm non.
+Bối cảnh: Trường [tên trường], [số phân hiệu] phân hiệu; số trẻ trong độ tuổi trên địa bàn: [số liệu theo độ tuổi]; khả năng tiếp nhận: [số nhóm, lớp].
+Nhiệm vụ: Dự thảo kế hoạch tuyển sinh năm học [năm học].
+Yêu cầu: Chỉ tiêu theo độ tuổi và phân hiệu, ưu tiên trẻ 3–5 tuổi để đạt mục tiêu phổ cập; thời gian, hồ sơ, phương thức tiếp nhận; tổ chức thực hiện; ghi [cần bổ sung số hiệu] ở chỗ căn cứ văn bản.
+Định dạng: Kế hoạch có đề mục + bảng chỉ tiêu.`},
+ {id:'tainan',bieu:'🩹',mau:'#F38BA8',ten:'Trẻ bị tai nạn thương tích, ốm đột xuất',mo:'Các bước xử lí khẩn cấp tại trường. In và dán ở mỗi lớp, phòng y tế.',
+  phan:[{ten:'Các bước (làm theo thứ tự)',buoc:[
+    ['Sơ cứu ngay tại chỗ','Giáo viên giữ bình tĩnh, sơ cứu ban đầu, gọi nhân viên y tế; giáo viên còn lại trông các trẻ khác.','Giáo viên · Y tế'],
+    ['Đánh giá mức độ','Nặng (khó thở, mất ý thức, chảy máu nhiều, nghi gãy xương, co giật): gọi cấp cứu 115 ngay.','Y tế'],
+    ['Báo Ban giám hiệu','Báo Hiệu phó phụ trách phân hiệu và Hiệu trưởng ngay.','Giáo viên'],
+    ['Báo phụ huynh','Thông báo trung thực, bình tĩnh, nói rõ trẻ đang ở đâu, đã được xử lí thế nào.','Hiệu phó'],
+    ['Đưa đến cơ sở y tế (khi cần)','Có cán bộ đi cùng, mang theo thông tin sức khỏe cần thiết của trẻ.','Hiệu phó · Y tế'],
+    ['Lập biên bản, báo cáo','Ghi diễn biến, thời gian, người có mặt; báo cáo cấp trên theo quy định nếu sự việc nghiêm trọng.','Hiệu trưởng'],
+    ['Thăm hỏi, rút kinh nghiệm','Theo dõi sức khỏe trẻ; rà soát nguyên nhân, khắc phục điểm mất an toàn.','Hiệu trưởng']]}],
+  bieumau:['Danh bạ khẩn cấp (115, trạm y tế, Ban giám hiệu)','Biên bản sự việc','Sổ theo dõi tai nạn thương tích','Tủ thuốc, dụng cụ sơ cứu'],
+  loi:['Chậm báo phụ huynh hoặc nói giảm mức độ.','Để trẻ khác không có người trông khi xử lí.','Không lập biên bản ngay, sau này khó giải trình.'],
+  cl:`Vai trò: Bạn là chuyên gia an toàn trường học mầm non.
+Bối cảnh: Trường [tên trường] có [số phân hiệu] phân hiệu, [số nhóm, lớp] nhóm, lớp.
+Nhiệm vụ: Soạn bảng hướng dẫn xử lí khi trẻ bị tai nạn thương tích để dán tại lớp.
+Yêu cầu: Tối đa 8 bước, câu ngắn, có ô điền số điện thoại khẩn cấp; nêu các dấu hiệu phải gọi cấp cứu ngay; không thay thế hướng dẫn chuyên môn y tế.
+Định dạng: 1 trang A4, chữ to.`},
+ {id:'ngodoc',bieu:'🍲',mau:'#FFC94D',ten:'Nghi ngộ độc thực phẩm',mo:'Xử lí khi nhiều trẻ có biểu hiện bất thường sau bữa ăn.',
+  phan:[{ten:'Các bước',buoc:[
+    ['Dừng ngay bữa ăn','Dừng chia, dừng ăn món nghi ngờ; giữ nguyên thức ăn còn lại.','Bếp · Giáo viên'],
+    ['Sơ cứu, đưa trẻ đi y tế','Theo dõi, sơ cứu, gọi cấp cứu hoặc đưa trẻ đến cơ sở y tế gần nhất.','Y tế · Hiệu phó'],
+    ['Niêm phong mẫu','Niêm phong mẫu thức ăn lưu, thức ăn thừa, nguyên liệu; không tiêu hủy.','Y tế · Bếp'],
+    ['Báo cáo khẩn','Báo cơ quan y tế địa phương, cấp trên quản lí trực tiếp, UBND cấp xã.','Hiệu trưởng'],
+    ['Thông tin cho phụ huynh','Một đầu mối thông tin; nói sự thật đã biết; không phỏng đoán nguyên nhân.','Hiệu trưởng'],
+    ['Phối hợp điều tra','Cung cấp sổ kiểm thực 3 bước, sổ lưu mẫu, hợp đồng, hóa đơn thực phẩm.','Hiệu phó · Kế toán'],
+    ['Khắc phục','Thực hiện kết luận của cơ quan chức năng; rà soát nhà cung cấp, quy trình bếp.','Hiệu trưởng']]}],
+  bieumau:['Sổ kiểm thực 3 bước','Sổ lưu mẫu thức ăn','Hợp đồng, hồ sơ nguồn gốc thực phẩm','Danh sách liên hệ khẩn cấp'],
+  loi:['Tiêu hủy thức ăn, mẫu lưu trước khi cơ quan chức năng đến.','Nhiều người cùng phát ngôn, thông tin mâu thuẫn.','Sổ kiểm thực ghi bù, không khớp thực tế.'],
+  cl:`Vai trò: Bạn là chuyên gia an toàn thực phẩm bếp ăn tập thể.
+Bối cảnh: Bếp trường mầm non [tên trường] phục vụ [số suất] suất/ngày tại [số phân hiệu] phân hiệu.
+Nhiệm vụ: Xây dựng kịch bản diễn tập xử lí nghi ngộ độc thực phẩm.
+Yêu cầu: Phân vai theo vị trí (Hiệu trưởng, Hiệu phó, y tế, bếp, giáo viên, kế toán); thời gian từng bước; tiêu chí đánh giá buổi diễn tập.
+Định dạng: Kịch bản dạng bảng.`},
+ {id:'dontra',bieu:'🤝',mau:'#4DBFA8',ten:'Đón – trả trẻ',mo:'Người lạ đón, phụ huynh đón muộn, trẻ chưa có người đón.',
+  phan:[
+   {ten:'Nguyên tắc chung',buoc:[
+    ['Danh sách người đón','Đầu năm, phụ huynh đăng kí người được đón trẻ; cập nhật khi thay đổi.','Giáo viên'],
+    ['Trả trẻ tận tay','Chỉ trả trẻ cho người trong danh sách; trao đổi ngắn về tình hình của trẻ.','Giáo viên']]},
+   {ten:'Khi có người lạ đến đón',buoc:[
+    ['Không giao trẻ','Lịch sự đề nghị chờ; giữ trẻ trong lớp.','Giáo viên'],
+    ['Xác minh','Gọi điện cho cha mẹ theo số đã đăng kí, không gọi số do người đón cung cấp.','Giáo viên'],
+    ['Báo Ban giám hiệu','Nếu không xác minh được hoặc có dấu hiệu bất thường, báo Hiệu phó; khi cần, báo công an khu vực.','Giáo viên · Hiệu phó']]},
+   {ten:'Khi phụ huynh đón muộn',buoc:[
+    ['Trông trẻ tại trường','Giáo viên trực trông trẻ trong khu vực an toàn, không đưa trẻ về nhà riêng.','Giáo viên trực'],
+    ['Liên hệ','Gọi lần lượt các số người đón đã đăng kí.','Giáo viên trực'],
+    ['Báo cáo','Quá thời gian quy định mà không liên hệ được: báo Hiệu phó để có phương án, ghi sổ theo dõi.','Hiệu phó']]}],
+  bieumau:['Phiếu đăng kí người đón trẻ','Sổ theo dõi trẻ đón muộn','Quy định đón trả trẻ niêm yết cổng trường'],
+  loi:['Giao trẻ cho người quen mặt nhưng không có trong danh sách.','Giáo viên tự đưa trẻ về nhà.','Không ghi nhận sự việc.'],
+  cl:`Vai trò: Bạn là hiệu trưởng trường mầm non.
+Bối cảnh: Trường [tên trường], giờ trả trẻ [giờ trả trẻ].
+Nhiệm vụ: Soạn quy định đón – trả trẻ niêm yết tại cổng trường và thông báo gửi phụ huynh.
+Yêu cầu: Rõ ràng, thân thiện; nêu cách đăng kí người đón, cách xử lí khi người lạ đón, khi đón muộn; không thu thập thông tin cá nhân vượt quá cần thiết.
+Định dạng: Bản niêm yết 1 trang + tin nhắn Zalo ngắn.`},
+ {id:'phananh',bieu:'💬',mau:'#9B87E8',ten:'Tiếp nhận phản ánh của phụ huynh',mo:'Giải quyết phản ánh trực tiếp và tình huống thông tin lan truyền trên mạng xã hội.',
+  phan:[
+   {ten:'Phản ánh trực tiếp',buoc:[
+    ['Tiếp nhận, lắng nghe','Tiếp phụ huynh ở nơi riêng; ghi sổ tiếp nhận; không tranh luận.','Hiệu phó'],
+    ['Xác minh','Gặp giáo viên, nhân viên liên quan; xem xét minh chứng; việc xem lại hình ảnh camera theo quy chế của trường.','Hiệu phó'],
+    ['Trao đổi, thống nhất','Mời phụ huynh trao đổi kết quả xác minh, biện pháp khắc phục.','Hiệu trưởng · Hiệu phó'],
+    ['Phản hồi, lưu hồ sơ','Phản hồi trong thời hạn đã hẹn; lưu biên bản; rút kinh nghiệm chung, không nêu danh trẻ.','Hiệu trưởng']]},
+   {ten:'Thông tin lan truyền trên mạng',buoc:[
+    ['Báo cáo ngay','Báo cấp trên quản lí trực tiếp ngay khi phát hiện.','Hiệu trưởng'],
+    ['Một đầu mối phát ngôn','Chỉ Hiệu trưởng hoặc người được ủy quyền cung cấp thông tin.','Hiệu trưởng'],
+    ['Không tranh cãi trên mạng','Không xóa, không bình luận đáp trả; tập trung xác minh sự việc, bảo vệ trẻ.','Toàn trường'],
+    ['Thông tin chính thức','Khi có kết quả xác minh, thông báo trung thực tới phụ huynh và cơ quan quản lí.','Hiệu trưởng']]}],
+  bieumau:['Sổ tiếp nhận phản ánh','Biên bản làm việc','Quy chế quản lí, khai thác camera'],
+  loi:['Hứa hẹn khi chưa xác minh.','Nhiều người cùng trả lời trên nhóm Zalo.','Đăng ảnh, tên trẻ khi giải thích sự việc.'],
+  cl:`Vai trò: Bạn là hiệu trưởng trường mầm non, văn phong cầu thị, mực thước.
+Bối cảnh: Phụ huynh phản ánh về [nội dung phản ánh, không ghi tên trẻ]; kết quả xác minh: [kết quả xác minh].
+Nhiệm vụ: Soạn thư phản hồi phụ huynh.
+Yêu cầu: Cảm ơn, ghi nhận; nêu kết quả xác minh khách quan; biện pháp khắc phục cụ thể; mời trao đổi trực tiếp nếu cần; không đổ lỗi; không nêu thông tin của trẻ khác.
+Định dạng: Thư ngắn dưới 250 chữ.`},
+ {id:'kiemdinh',bieu:'🏅',mau:'#5AB4E8',ten:'Tự đánh giá, kiểm định chất lượng',mo:'Quy trình tự đánh giá cơ sở giáo dục mầm non (Thông tư 19/2018/TT-BGDĐT).',
+  phan:[{ten:'Các bước',buoc:[
+    ['Thành lập Hội đồng tự đánh giá','Hiệu trưởng ra quyết định; phân công nhóm thư kí, nhóm công tác theo tiêu chuẩn.','Hiệu trưởng'],
+    ['Lập kế hoạch tự đánh giá','Phân công, thời gian, nguồn lực; thống nhất cách mã hóa minh chứng.','Hội đồng'],
+    ['Thu thập, xử lí minh chứng','Lưu minh chứng điện tử trên thư mục Drive theo tiêu chuẩn – tiêu chí, phân quyền hạn chế.','Nhóm công tác'],
+    ['Đánh giá từng tiêu chí','Viết phiếu đánh giá tiêu chí: mô tả hiện trạng, điểm mạnh, điểm yếu, kế hoạch cải tiến.','Nhóm công tác'],
+    ['Viết báo cáo tự đánh giá','Tổng hợp, lấy ý kiến góp ý trong trường.','Thư kí · Hội đồng'],
+    ['Công bố, lưu trữ','Công bố báo cáo trong nội bộ; lưu hồ sơ.','Hiệu trưởng'],
+    ['Đăng kí đánh giá ngoài','Khi đủ điều kiện, gửi hồ sơ đăng kí đánh giá ngoài; thực hiện kế hoạch cải tiến hằng năm.','Hiệu trưởng']]}],
+  bieumau:['Quyết định thành lập Hội đồng','Kế hoạch tự đánh giá','Phiếu đánh giá tiêu chí','Bảng danh mục minh chứng','Báo cáo tự đánh giá'],
+  loi:['Dồn việc thu minh chứng vào cuối năm.','Minh chứng lưu rải rác, không mã hóa.','Kế hoạch cải tiến chung chung, không đo được.'],
+  cl:`Vai trò: Bạn là chuyên gia kiểm định chất lượng giáo dục mầm non.
+Bối cảnh: Trường [tên trường] đang tự đánh giá tiêu chí [tên tiêu chí]; hiện trạng: [mô tả hiện trạng]; minh chứng hiện có: [danh sách minh chứng].
+Nhiệm vụ: Viết phiếu đánh giá tiêu chí.
+Yêu cầu: Mô tả hiện trạng có dẫn mã minh chứng; điểm mạnh; điểm yếu; kế hoạch cải tiến cụ thể (việc – người – thời gian); tự đánh giá mức đạt; không bịa minh chứng.
+Định dạng: Theo các mục của phiếu đánh giá tiêu chí.`},
+ {id:'chuan',bieu:'⭐',mau:'#FF8A65',ten:'Đánh giá chuẩn nghề nghiệp cuối năm',mo:'Giáo viên (Thông tư 26/2018/TT-BGDĐT) và Hiệu trưởng (Thông tư 25/2018/TT-BGDĐT).',
+  phan:[
+   {ten:'Giáo viên mầm non',buoc:[
+    ['Giáo viên tự đánh giá','Tự đánh giá theo các tiêu chí của chuẩn, kèm minh chứng.','Giáo viên'],
+    ['Tổ chuyên môn góp ý','Tổ trưởng tổ chức góp ý, ghi nhận kết quả.','Tổ trưởng'],
+    ['Hiệu trưởng đánh giá, xếp loại','Căn cứ kết quả tự đánh giá, ý kiến tổ, minh chứng thực tế.','Hiệu trưởng'],
+    ['Thông báo, lập kế hoạch bồi dưỡng','Thông báo kết quả; xây dựng kế hoạch bồi dưỡng theo điểm yếu.','Hiệu trưởng · Hiệu phó']]},
+   {ten:'Hiệu trưởng',buoc:[
+    ['Hiệu trưởng tự đánh giá','Theo các tiêu chí của chuẩn hiệu trưởng, kèm minh chứng.','Hiệu trưởng'],
+    ['Lấy ý kiến','Lấy ý kiến của cán bộ, giáo viên, nhân viên trong trường theo quy định.','Hiệu phó'],
+    ['Cấp trên đánh giá','Cơ quan quản lí trực tiếp đánh giá, xếp loại, thông báo kết quả.','Chuyên viên xã/phường']]}],
+  bieumau:['Phiếu tự đánh giá của giáo viên','Phiếu đánh giá của hiệu trưởng','Bảng tổng hợp kết quả','Kế hoạch bồi dưỡng'],
+  loi:['Minh chứng hình thức, không phản ánh thực tế.','Xếp loại cảm tính, không bám tiêu chí.','Không dùng kết quả để lập kế hoạch bồi dưỡng.'],
+  cl:`Vai trò: Bạn là chuyên gia đánh giá giáo viên mầm non.
+Bối cảnh: Kết quả đánh giá chuẩn nghề nghiệp của [số giáo viên] giáo viên (tổng hợp theo tiêu chí, không có tên): [dán bảng tổng hợp].
+Nhiệm vụ: Phân tích và đề xuất kế hoạch bồi dưỡng.
+Yêu cầu: Chỉ ra tiêu chí đội ngũ còn yếu; đề xuất nội dung, hình thức bồi dưỡng thiết thực; chỉ số đo kết quả.
+Định dạng: Nhận xét ngắn + bảng kế hoạch theo tháng.`}
+];
+
+/* ============ LỊCH VIỆC THEO THÁNG ============ */
+const LICHVIEC = {
+ 8:['Kế hoạch tuyển sinh, tiếp nhận hồ sơ','Rà soát cơ sở vật chất, sửa chữa, tổng vệ sinh, khử khuẩn','Bồi dưỡng hè cho đội ngũ','Dự kiến phân công, phân nhóm lớp, phân công Hiệu phó phụ trách phân hiệu','Dự thảo kế hoạch năm học'],
+ 9:['Tổ chức khai giảng, ổn định nề nếp','Họp phụ huynh đầu năm; phụ huynh đăng kí người đón trẻ','Khám sức khỏe, cân đo đầu năm','Kí hợp đồng thực phẩm, kiểm tra hồ sơ nguồn gốc','Ban hành kế hoạch năm học','Lập danh sách trẻ thuộc diện chính sách (Nghị định 277/2025/NĐ-CP)','Cập nhật cơ sở dữ liệu ngành, số liệu phổ cập'],
+ 10:['Hội nghị cán bộ, viên chức, người lao động','Kế hoạch kiểm tra nội bộ năm học','Sinh hoạt chuyên đề đầu năm','Hoạt động chào mừng 20/10'],
+ 11:['Hội thi, hội giảng giáo viên','Hoạt động chào mừng 20/11','Kiểm tra nội bộ theo kế hoạch'],
+ 12:['Cân đo, đánh giá tình trạng dinh dưỡng giữa kì','Phòng chống dịch bệnh mùa đông, giữ ấm cho trẻ','Rà soát minh chứng tự đánh giá học kì I','Chuẩn bị sơ kết học kì I'],
+ 1:['Sơ kết học kì I, điều chỉnh kế hoạch học kì II','Báo cáo sơ kết gửi cấp trên','Kế hoạch nghỉ Tết, an toàn tài sản, phòng cháy'],
+ 2:['Ổn định nề nếp sau Tết, khử khuẩn trường lớp','Kiểm tra nội bộ học kì II','Tết trồng cây, hoạt động trải nghiệm'],
+ 3:['Cân đo, theo dõi biểu đồ tăng trưởng','Hoạt động chào mừng 8/3','Sinh hoạt chuyên đề học kì II'],
+ 4:['Đánh giá trẻ 5 tuổi, chuẩn bị chuyển tiếp lên lớp 1','Phòng chống đuối nước, tai nạn thương tích trước hè','Rà soát hồ sơ phổ cập'],
+ 5:['Cân đo cuối năm, đánh giá sự phát triển của trẻ','Đánh giá chuẩn nghề nghiệp giáo viên, hiệu trưởng','Tổng kết năm học, báo cáo cấp trên','Thi đua, khen thưởng'],
+ 6:['Hoàn thiện hồ sơ phổ cập','Kế hoạch hoạt động hè, bồi dưỡng hè','Quyết toán, công khai tài chính','Hoạt động 1/6 cho trẻ'],
+ 7:['Hoàn thiện báo cáo tự đánh giá, kế hoạch cải tiến','Chuẩn bị kế hoạch tuyển sinh năm học mới','Bảo dưỡng cơ sở vật chất, thiết bị','Lập danh mục hồ sơ năm học mới']
+};
+
+/* ============ DANH MỤC HỒ SƠ ============ */
+const HOSO = [
+ {nhom:'Hồ sơ quản lí nhà trường',ds:[
+  ['Kế hoạch giáo dục năm học, kế hoạch tháng','Hiệu trưởng','Điện tử + bản kí'],
+  ['Hồ sơ quản lí trẻ (danh sách, thông tin trẻ theo nhóm, lớp)','Hiệu phó','Phần mềm/CSDL ngành'],
+  ['Hồ sơ quản lí cán bộ, giáo viên, nhân viên','Hiệu trưởng','Điện tử, phân quyền hạn chế'],
+  ['Sổ nghị quyết, biên bản họp hội đồng','Thư kí hội đồng','Giấy hoặc điện tử'],
+  ['Sổ đăng kí văn bản đến – đi, hồ sơ công việc','Văn thư','Hệ thống quản lí văn bản'],
+  ['Hồ sơ kiểm tra nội bộ','Hiệu phó','Điện tử'],
+  ['Hồ sơ tự đánh giá, kiểm định chất lượng','Hội đồng tự đánh giá','Drive theo tiêu chuẩn, tiêu chí'],
+  ['Hồ sơ phổ cập giáo dục mầm non','Hiệu phó','Phần mềm phổ cập'],
+  ['Hồ sơ quản lí tài sản, tài chính','Kế toán','Phần mềm kế toán'],
+  ['Hồ sơ công khai','Hiệu trưởng','Niêm yết + trang thông tin']]},
+ {nhom:'Hồ sơ nuôi dưỡng – bán trú – y tế',ds:[
+  ['Thực đơn, tính khẩu phần hằng ngày','Y tế/Hiệu phó','Phần mềm dinh dưỡng'],
+  ['Sổ kiểm thực 3 bước','Y tế · Bếp','Giấy, kí hằng ngày'],
+  ['Sổ lưu mẫu thức ăn','Y tế · Bếp','Giấy'],
+  ['Hợp đồng, hồ sơ nguồn gốc thực phẩm','Kế toán','Giấy + bản chụp'],
+  ['Sổ theo dõi sức khỏe, biểu đồ tăng trưởng của trẻ','Y tế · Giáo viên','Phần mềm, phân quyền'],
+  ['Sổ theo dõi tai nạn thương tích','Y tế','Giấy hoặc điện tử'],
+  ['Hồ sơ trường học an toàn, phòng chống tai nạn thương tích','Hiệu phó','Điện tử']]},
+ {nhom:'Hồ sơ chuyên môn của nhóm, lớp',ds:[
+  ['Kế hoạch giáo dục (năm, chủ đề, tuần, ngày)','Giáo viên','Điện tử (Drive/phần mềm)'],
+  ['Sổ theo dõi trẻ (chuyên cần, đánh giá sự phát triển)','Giáo viên','Phần mềm sổ theo dõi trẻ'],
+  ['Danh sách người đón trẻ','Giáo viên','Lưu tại lớp, bảo mật'],
+  ['Sổ tài sản, đồ dùng đồ chơi của lớp','Giáo viên','Giấy hoặc điện tử'],
+  ['Hồ sơ tổ chuyên môn, sinh hoạt chuyên môn','Tổ trưởng','Điện tử']]}
+];
+
+
+/* ============ ƯU TIÊN 2: CÂU LỆNH BỔ SUNG ============ */
+CAULENH.push(
+ {id:'tom-tat-cv',nhom:'Điều hành – Văn bản',vai:['ht','hp'],ten:'Tóm tắt công văn thành bảng việc cần làm',
+  text:`Vai trò: Bạn là trợ lí hành chính của hiệu trưởng trường mầm non.
+Bối cảnh: Trường có [số phân hiệu] phân hiệu, mỗi phân hiệu có Hiệu phó phụ trách. Nội dung công văn (đã bỏ thông tin cá nhân):
+[dán nội dung công văn]
+Nhiệm vụ: Tóm tắt và đề xuất phân công.
+Yêu cầu: Tóm tắt 3–5 dòng; bảng Việc – Người chủ trì (theo vị trí) – Phối hợp – Hạn – Sản phẩm; đánh dấu việc gấp; không thêm yêu cầu không có trong công văn.
+Định dạng: Tóm tắt + bảng.`},
+ {id:'bien-ban-hop',nhom:'Điều hành – Văn bản',vai:['ht','hp'],ten:'Biên bản họp hội đồng sư phạm',
+  text:`Vai trò: Bạn là thư kí hội đồng trường mầm non.
+Bối cảnh: Cuộc họp [loại cuộc họp] ngày [ngày họp], chủ trì [chức vụ chủ trì], thành phần [thành phần]; ghi chép nhanh nội dung:
+[dán ghi chép, không ghi thông tin cá nhân nhạy cảm]
+Nhiệm vụ: Hoàn thiện biên bản.
+Yêu cầu: Đủ thể thức biên bản; tóm lược ý kiến theo người phát biểu (theo chức danh); kết luận rõ việc – người – hạn; không thêm nội dung không có trong ghi chép.
+Định dạng: Biên bản hoàn chỉnh.`},
+ {id:'hop-phuhuynh',nhom:'Phụ huynh – Truyền thông',vai:['ht','hp'],ten:'Kịch bản họp phụ huynh đầu năm',
+  text:`Vai trò: Bạn là hiệu phó trường mầm non giàu kinh nghiệm làm việc với phụ huynh.
+Bối cảnh: Họp phụ huynh khối [độ tuổi] tuổi tại phân hiệu [tên phân hiệu], thời lượng [số phút] phút; nội dung cần thông báo: [nội dung chính].
+Nhiệm vụ: Xây dựng kịch bản buổi họp.
+Yêu cầu: Mở đầu thân thiện; chương trình năm học, chế độ sinh hoạt, bán trú, quy định đón trả trẻ, quy định chụp ảnh trẻ, kênh liên lạc chính thức; phần hỏi đáp; bầu Ban đại diện cha mẹ trẻ; ngôn ngữ dễ hiểu.
+Định dạng: Kịch bản theo phút + các câu hỏi phụ huynh hay hỏi kèm gợi ý trả lời.`},
+ {id:'to-trinh',nhom:'Điều hành – Văn bản',vai:['ht','hp'],ten:'Tờ trình mua sắm, sửa chữa',
+  text:`Vai trò: Bạn là hiệu trưởng trường mầm non.
+Bối cảnh: Trường cần [nội dung mua sắm hoặc sửa chữa] tại phân hiệu [tên phân hiệu]; lí do: [lí do]; dự kiến kinh phí: [kinh phí]; nguồn kinh phí: [nguồn].
+Nhiệm vụ: Soạn tờ trình gửi [cơ quan nhận].
+Yêu cầu: Đúng thể thức Nghị định 30/2020/NĐ-CP; nêu sự cần thiết, nội dung, kinh phí, đề xuất; ngắn gọn, có số liệu; không bịa căn cứ, chỗ nào cần số hiệu văn bản thì ghi [cần bổ sung số hiệu].
+Định dạng: Tờ trình hoàn chỉnh.`},
+ {id:'bao-cao-nhanh',nhom:'Dữ liệu – Báo cáo',vai:['ht','hp'],ten:'Báo cáo nhanh sự việc',
+  text:`Vai trò: Bạn là hiệu trưởng trường mầm non.
+Bối cảnh: Sự việc [mô tả ngắn, không ghi tên trẻ] xảy ra lúc [thời gian] tại phân hiệu [tên phân hiệu]; đã xử lí: [các việc đã làm]; tình trạng hiện tại: [tình trạng].
+Nhiệm vụ: Soạn báo cáo nhanh gửi cấp trên quản lí trực tiếp.
+Yêu cầu: Khách quan, đúng sự thật đã xác minh; tách rõ thông tin đã xác minh và đang xác minh; nêu đề xuất; dưới 300 chữ.
+Định dạng: Báo cáo nhanh có đề mục.`},
+ {id:'ngay-hoi',nhom:'Chuyên môn – Chương trình',vai:['hp'],ten:'Kế hoạch tổ chức ngày hội, ngày lễ',
+  text:`Vai trò: Bạn là hiệu phó trường mầm non phụ trách chuyên môn.
+Bối cảnh: Tổ chức [tên ngày hội] cho trẻ tại [số phân hiệu] phân hiệu, ngày [ngày tổ chức], kinh phí [kinh phí].
+Nhiệm vụ: Lập kế hoạch tổ chức.
+Yêu cầu: Mục đích phù hợp trẻ mầm non (trẻ được trải nghiệm, không biểu diễn hình thức); nội dung hoạt động theo độ tuổi; phân công theo vị trí; an toàn cho trẻ; phương án thời tiết xấu; bảng Kanban chuẩn bị.
+Định dạng: Kế hoạch + bảng phân công.`},
+ {id:'nghi-thoitiet',nhom:'Phụ huynh – Truyền thông',vai:['ht','hp'],ten:'Thông báo nghỉ học, điều chỉnh do thời tiết',
+  text:`Vai trò: Bạn là hiệu trưởng trường mầm non.
+Bối cảnh: Do [tình hình thời tiết], thực hiện chỉ đạo [cơ quan chỉ đạo], trường [nghỉ học hoặc điều chỉnh giờ] từ [thời gian]; phương án trông trẻ cho phụ huynh có nhu cầu: [phương án].
+Nhiệm vụ: Soạn thông báo gửi phụ huynh qua Zalo OA.
+Yêu cầu: Ngắn gọn, rõ thời gian, áp dụng cho phân hiệu nào; số điện thoại liên hệ; lời dặn an toàn cho trẻ ở nhà.
+Định dạng: 1 tin nhắn dưới 150 chữ.`},
+ {id:'giao-ban',nhom:'Điều hành – Văn bản',vai:['ht','hp'],ten:'Nội dung giao ban Ban giám hiệu nhiều phân hiệu',
+  text:`Vai trò: Bạn là hiệu trưởng trường mầm non có [số phân hiệu] phân hiệu.
+Bối cảnh: Báo cáo tuần của các Hiệu phó phụ trách phân hiệu (đã tổng hợp, không có tên trẻ):
+[dán báo cáo các phân hiệu]
+Nhiệm vụ: Chuẩn bị nội dung giao ban tuần.
+Yêu cầu: Tóm tắt tình hình chung; phân hiệu cần quan tâm; việc thống nhất toàn trường; việc riêng từng điểm; kế hoạch tuần tới với người – hạn.
+Định dạng: Gạch đầu dòng theo mục + bảng việc tuần tới.`}
+);
+VANBAN.forEach(v=>{if(v.id==='tt52'){v.hl='Sửa đổi 2026';v.so='Thông tư 52/2020/TT-BGDĐT';v.ten='Điều lệ trường mầm non (sửa đổi, bổ sung bởi Thông tư 51/2026/TT-BGDĐT, hiệu lực 15/8/2026; hợp nhất tại VBHN 09/VBHN-BGDĐT)';v.lam='Căn cứ tổ chức nhóm, lớp, sĩ số tối đa, phân hiệu do Hiệu trưởng hoặc Hiệu phó được phân công phụ trách; cập nhật nhiệm vụ Phó hiệu trưởng theo nội dung sửa đổi.';v.noibat=1}});
+
+/* ============ PHÂN HIỆU ============ */
+const DT_MAU=[['Phân hiệu chính','Hiệu trưởng + Hiệu phó',8,240,''],['Phân hiệu 2','Hiệu phó',5,150,''],['Phân hiệu 3','Hiệu phó',4,110,'']];
+const NGUYENTAC=[
+ ['📨','Một đầu mối văn bản','Mọi văn bản đến – đi qua văn thư chung của trường, vào một sổ hoặc hệ thống; phân hiệu không nhận việc qua Zalo cá nhân.'],
+ ['🗓️','Lịch giao ban cố định','Giao ban Ban giám hiệu hằng tuần (trực tiếp hoặc trực tuyến); Hiệu phó báo cáo theo mẫu chung.'],
+ ['📁','Một kho dữ liệu chung','Một cây thư mục Drive cho toàn trường, mỗi phân hiệu một nhánh, phân quyền theo vai trò.'],
+ ['📋','Kế hoạch chung, triển khai linh hoạt','Kế hoạch năm học, quy chế, quy trình thống nhất toàn trường; mỗi phân hiệu điều chỉnh lịch cụ thể.'],
+ ['⚖️','Đúng thẩm quyền','Mỗi phân hiệu do Hiệu trưởng hoặc Hiệu phó được phân công phụ trách. Phân công bằng quyết định, ghi rõ phạm vi, quyền hạn.'],
+ ['🔐','Ủy quyền rõ ràng','Việc Hiệu phó được quyết tại phân hiệu, việc phải xin ý kiến Hiệu trưởng: ghi trong quy chế làm việc.']
+];
+
 /* ============ TIỆN ÍCH ============ */
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -532,6 +856,7 @@ function di(view,opt){
   document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+view));
   document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.go===view));
   if(view==='tools'){ if(opt&&opt.tool) moCongCu(opt.tool); else {$('#tools-list').style.display='';$('#tool-detail').style.display='none'} }
+  if(view==='process'){$('#qtr-list').style.display='';$('#qtr-detail').style.display='none'}
   if(view==='prompts') veThuVien(opt&&opt.prompt, opt&&opt.q);
   if(view==='docs' && opt && opt.doc){ setTimeout(()=>{const e=document.getElementById('vb-'+opt.doc);if(e){e.scrollIntoView({block:'center'});e.style.borderColor='var(--cam)'}},50) }
   window.scrollTo({top:0});
@@ -539,7 +864,7 @@ function di(view,opt){
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g){e.preventDefault();di(g.dataset.go)}
 });
-function moLienKet(k){const [t,id]=k.split(':'); if(t==='p')di('prompts',{prompt:id}); else if(t==='t')di('tools',{tool:id}); else di('docs',{doc:id})}
+function moLienKet(k){const [t,id]=k.split(':'); if(t==='p')di('prompts',{prompt:id}); else if(t==='t')di('tools',{tool:id}); else if(t==='c')di('campus'); else if(t==='q'){di('process');moQuyTrinh(id)} else di('docs',{doc:id})}
 
 /* ============ TỔNG QUAN ============ */
 function veVaiTro(){
@@ -628,8 +953,8 @@ function khungCC(id,noiDung){
 function moCongCu(id){
   if(id==='thuvien'){di('prompts');return}
   $('#tools-list').style.display='none';const d=$('#tool-detail');d.style.display='';
-  d.innerHTML=khungCC(id,({andanh:ccAnDanh,khauphan:ccKhauPhan,tienan:ccTienAn,raci:ccRaci}[id])());
-  ({andanh:ganAnDanh,khauphan:ganKhauPhan,tienan:ganTienAn,raci:ganRaci}[id])();
+  d.innerHTML=khungCC(id,({andanh:ccAnDanh,khauphan:ccKhauPhan,tienan:ccTienAn,raci:ccRaci,siso:ccSiSo,hanvb:ccHanVB}[id])());
+  ({andanh:ganAnDanh,khauphan:ganKhauPhan,tienan:ganTienAn,raci:ganRaci,siso:ganSiSo,hanvb:ganHanVB}[id])();
 }
 
 /* --- Ẩn danh --- */
@@ -705,7 +1030,7 @@ const MAU_RACI={
  trong:{ten:'Quy trình mới',hang:[['','–','–','–','–','–']]}
 };
 let raci=doc('raci',null)||JSON.parse(JSON.stringify(MAU_RACI.bantru));
-function ccRaci(){return `<div class="hang"><span style="font-weight:800">Mẫu có sẵn:</span><button class="nut trang nho" data-mau="bantru">Bán trú</button><button class="nut trang nho" data-mau="hocphi">Thu tiền không tiền mặt</button><button class="nut trang nho" data-mau="trong">Bảng trống</button></div>
+function ccRaci(){return `<div class="hang"><span style="font-weight:800">Mẫu có sẵn:</span><button class="nut trang nho" data-mau="bantru">Bán trú</button><button class="nut trang nho" data-mau="hocphi">Thu tiền không tiền mặt</button><button class="nut trang nho" data-mau="phanhieu">Nhiều phân hiệu</button><button class="nut trang nho" data-mau="trong">Bảng trống</button></div>
 <label class="truong" style="max-width:520px">Tên quy trình<input id="rc-ten" style="width:100%"></label>
 <div class="cuon" style="margin-top:12px"><table class="bang" id="rc-bang"></table></div>
 <div class="hang"><button class="nut trang nho" id="rc-them">+ Thêm bước</button><button class="nut cam nho" id="rc-chep">📋 Sao chép sang Sheets</button></div>
@@ -721,7 +1046,7 @@ function veRaci(){
 }
 function ganRaci(){
   veRaci();
-  document.querySelectorAll('[data-mau]').forEach(b=>b.onclick=()=>{raci=JSON.parse(JSON.stringify(MAU_RACI[b.dataset.mau]));raci.vai=[...VAI_RACI];veRaci()});
+  document.querySelectorAll('[data-mau]').forEach(b=>b.onclick=()=>{raci=JSON.parse(JSON.stringify(MAU_RACI[b.dataset.mau]));if(!raci.vai)raci.vai=[...VAI_RACI];veRaci()});
   $('#rc-ten').oninput=e=>{raci.ten=e.target.value;luu('raci',raci)};
   const bg=$('#rc-bang');
   bg.addEventListener('change',e=>{const s=e.target.closest('select[data-o]');if(s){const[r,c]=s.dataset.o.split('-').map(Number);raci.hang[r][c+1]=s.value;veRaci()}});
@@ -730,6 +1055,148 @@ function ganRaci(){
   $('#rc-them').onclick=()=>{raci.hang.push(['',...raci.vai.map(()=>'–')]);veRaci()};
   $('#rc-chep').onclick=()=>chep([['Bước công việc',...raci.vai],...raci.hang].map(r=>r.join('\t')).join('\n'));
 }
+
+
+/* ============ HIỂN THỊ: QUY TRÌNH, LỊCH VIỆC, HỒ SƠ ============ */
+function theQTr(q){return `<div class="the cc" data-qtr="${q.id}"><div class="chu" style="background:${q.mau}22;color:${q.mau}">${q.bieu}</div><h3>${esc(q.ten)}</h3><p>${esc(q.mo)}</p><div class="ai">${q.phan.reduce((s,p)=>s+p.buoc.length,0)} bước · ${q.bieumau.length} biểu mẫu</div></div>`}
+function moQuyTrinh(id){
+  const q=QUYTRINH.find(x=>x.id===id); if(!q)return;
+  $('#qtr-list').style.display='none'; const d=$('#qtr-detail'); d.style.display='';
+  d.innerHTML=`<button class="quaylai" id="qtr-back">← Tất cả quy trình</button>
+  <div class="the"><div style="display:flex;gap:14px;align-items:center;margin-bottom:6px"><div class="chu" style="width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:${q.mau}22">${q.bieu}</div><div><h2 style="font-size:28px">${esc(q.ten)}</h2><small style="color:var(--nhat)">${esc(q.mo)}</small></div></div>
+  ${q.phan.map(p=>`<h3 style="font-size:20px;margin:22px 0 10px">${esc(p.ten)}</h3><ol class="buoc">${p.buoc.map(b=>`<li><div><b>${esc(b[0])}</b><span>${esc(b[1])}</span></div><em>${esc(b[2])}</em></li>`).join('')}</ol>`).join('')}
+  <div class="luoi" style="margin-top:22px">
+    <div class="o-nho" style="background:var(--troi-nhat)"><h3>📎 Biểu mẫu, sổ sách cần có</h3><ul>${q.bieumau.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="o-nho" style="background:var(--hong-nhat)"><h3>⚠️ Lỗi thường gặp</h3><ul>${q.loi.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  </div>
+  <h3 style="font-size:20px;margin:22px 0 10px">🤖 Câu lệnh AI hỗ trợ</h3>
+  <pre class="cau-lenh">${esc(q.cl).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>')}</pre>
+  <div class="hang"><button class="nut cam" id="qtr-chep">📋 Sao chép câu lệnh</button><a class="nut trang" href="https://gemini.google.com/app" target="_blank" rel="noopener">Mở Gemini ↗</a></div>
+  <div class="ghichu">Quy trình mang tính gợi ý, tổng hợp từ quy định hiện hành và thực tiễn. Mỗi trường điều chỉnh theo quy chế nội bộ và hướng dẫn của địa phương. Cột bên phải mỗi bước là vị trí phụ trách chính.</div></div>`;
+  $('#qtr-back').onclick=()=>{$('#qtr-list').style.display='';d.style.display='none';window.scrollTo({top:0})};
+  $('#qtr-chep').onclick=()=>chep(q.cl);
+  window.scrollTo({top:0});
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-qtr]');if(t){di('process');moQuyTrinh(t.dataset.qtr)}});
+
+const THANG_NH=[8,9,10,11,12,1,2,3,4,5,6,7];
+let thangChon=new Date().getMonth()+1;
+function khoaNH(){const d=new Date();const y=d.getMonth()>=7?d.getFullYear():d.getFullYear()-1;return y+'-'+(y+1)}
+function veLichViec(){
+  const xong=doc('lv_'+khoaNH(),{});
+  $('#lv-thang').innerHTML=THANG_NH.map(t=>{const n=LICHVIEC[t].filter((_,i)=>xong[t+'-'+i]).length;return `<button class="${t===thangChon?'on':''}" data-t="${t}">Tháng ${t}<small>${n}/${LICHVIEC[t].length}</small></button>`}).join('');
+  $('#lv-ds').innerHTML=`<h3 style="font-size:22px;margin-bottom:6px">Việc trọng tâm tháng ${thangChon} · năm học ${khoaNH()}</h3>`+LICHVIEC[thangChon].map((v,i)=>`<label class="lab"><input type="checkbox" data-lv="${thangChon}-${i}" ${xong[thangChon+'-'+i]?'checked':''}><span><b>${esc(v)}</b></span></label>`).join('');
+}
+function veViecThangNay(){
+  const t=new Date().getMonth()+1, xong=doc('lv_'+khoaNH(),{});
+  $('#vtn').innerHTML=`<div class="tieu-muc"><div><h2>📆 Việc trọng tâm tháng ${t}</h2><p>Gợi ý theo lịch công tác năm học. Tích khi hoàn thành.</p></div><button class="nut trang nho" data-go="calendar">Xem lịch cả năm →</button></div><div class="the">${LICHVIEC[t].map((v,i)=>`<label class="lab"><input type="checkbox" data-lv="${t}-${i}" ${xong[t+'-'+i]?'checked':''}><span><b>${esc(v)}</b></span></label>`).join('')}</div>`;
+}
+$('#lv-thang')?.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){thangChon=+b.dataset.t;veLichViec()}});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-lv]');if(!c)return;const k='lv_'+khoaNH(),x=doc(k,{});x[c.dataset.lv]=c.checked;luu(k,x);veLichViec();veViecThangNay();if(c.checked)toast('Đã hoàn thành ✓')});
+
+function veHoSo(){
+  const x=doc('hoso',{});let tong=0,co=0;
+  $('#hs-ds').innerHTML=HOSO.map((g,gi)=>`<div class="the"><h3 style="font-size:21px;margin-bottom:8px">${esc(g.nhom)}</h3><div class="cuon"><table class="bang"><tr><th>Hồ sơ</th><th>Phụ trách</th><th>Hình thức lưu gợi ý</th><th>Đã có</th></tr>${g.ds.map((h,i)=>{tong++;const k=gi+'-'+i;if(x[k])co++;return `<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td><td>${esc(h[2])}</td><td><input type="checkbox" data-hs="${k}" ${x[k]?'checked':''} style="width:20px;height:20px;accent-color:var(--bac-ha)"></td></tr>`}).join('')}</table></div></div>`).join('');
+  $('#hs-tong').innerHTML=`<div class="thanh" style="margin:6px 0"><i style="width:${tong?co/tong*100:0}%"></i></div><small style="font-weight:800;color:var(--nhat)">Đã có ${co}/${tong} loại hồ sơ</small>`;
+}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-hs]');if(!c)return;const x=doc('hoso',{});x[c.dataset.hs]=c.checked;luu('hoso',x);veHoSo()});
+
+
+/* --- Kiểm tra sĩ số --- */
+const SISO={'nt1':['Nhóm trẻ 3–12 tháng',15,'nhom'],'nt2':['Nhóm trẻ 13–24 tháng',20,'nhom'],'nt3':['Nhóm trẻ 25–36 tháng',25,'nhom'],'mg3':['Lớp mẫu giáo 3–4 tuổi',25,'lop'],'mg4':['Lớp mẫu giáo 4–5 tuổi',30,'lop'],'mg5':['Lớp mẫu giáo 5–6 tuổi',35,'lop'],'ghepn':['Nhóm trẻ ghép',20,'nhom'],'ghepl':['Lớp mẫu giáo ghép',30,'lop']};
+let ssBang=doc('siso',null)||[['Nhà trẻ D1','nt3',24],['Mầm 1','mg3',27],['Chồi 1','mg4',30],['Lá 1','mg5',36],['Lớp ghép phân hiệu 3','ghepl',26]];
+function ccSiSo(){return `<p>Nhập từng nhóm, lớp và số trẻ hiện có. Công cụ so với số trẻ tối đa theo Điều 15 Điều lệ trường mầm non.</p>
+<div class="cuon"><table class="bang" id="ss-bang"></table></div>
+<div class="hang"><button class="nut trang nho" id="ss-them">+ Thêm nhóm, lớp</button><button class="nut cam nho" id="ss-chep">📋 Sao chép kết quả</button></div>
+<div class="kq" id="ss-kq"></div>
+<div class="ghichu">📖 Số trẻ tối đa: nhóm trẻ 3–12 tháng 15 trẻ; 13–24 tháng 20 trẻ; 25–36 tháng 25 trẻ; lớp mẫu giáo 3–4 tuổi 25 trẻ; 4–5 tuổi 30 trẻ; 5–6 tuổi 35 trẻ. Nhóm, lớp ghép (khi số trẻ mỗi độ tuổi chưa đủ 50% mức tối đa): nhóm ghép tối đa 20 trẻ, lớp ghép tối đa 30 trẻ. Điều 15 không thay đổi trong lần sửa đổi bởi Thông tư 51/2026/TT-BGDĐT; thầy/cô vẫn đối chiếu văn bản gốc khi dùng chính thức.</div>`}
+function veSiSo(){
+  let vuot=0,tong=0;
+  $('#ss-bang').innerHTML='<tr><th>Nhóm, lớp</th><th>Loại</th><th>Số trẻ</th><th>Tối đa</th><th>Kết quả</th><th></th></tr>'+ssBang.map((r,i)=>{const m=SISO[r[1]][1],n=+r[2]||0;tong+=n;const ok=n<=m;if(!ok)vuot++;
+   return `<tr><td><input data-ss="${i}-0" value="${esc(r[0])}"></td><td><select data-ss="${i}-1" style="width:auto;font-weight:700">${Object.entries(SISO).map(([k,v])=>`<option value="${k}" ${k===r[1]?'selected':''}>${v[0]}</option>`).join('')}</select></td><td><input data-ss="${i}-2" type="number" min="0" value="${n}" style="width:80px"></td><td>${m}</td><td>${ok?`<span class="canh tot">Đạt (còn ${m-n})</span>`:`<span class="canh loi">Vượt ${n-m} trẻ</span>`}</td><td><button class="nut trang nho" data-ssxoa="${i}">✕</button></td></tr>`}).join('');
+  $('#ss-kq').innerHTML=`<div class="o"><small>Tổng số nhóm, lớp</small><b>${ssBang.length}</b></div><div class="o"><small>Tổng số trẻ</small><b>${tong}</b></div><div class="o"><small>Nhóm, lớp vượt sĩ số</small><b class="${vuot?'chuadat':'dat'}">${vuot}</b></div>`;
+  luu('siso',ssBang);
+}
+function ganSiSo(){
+  veSiSo(); const b=$('#ss-bang');
+  b.addEventListener('change',e=>{const s=e.target.closest('[data-ss]');if(!s)return;const[r,c]=s.dataset.ss.split('-').map(Number);ssBang[r][c]=c===2?+s.value:s.value;veSiSo()});
+  b.addEventListener('click',e=>{const x=e.target.closest('[data-ssxoa]');if(x){ssBang.splice(+x.dataset.ssxoa,1);veSiSo()}});
+  $('#ss-them').onclick=()=>{ssBang.push(['','mg3',0]);veSiSo()};
+  $('#ss-chep').onclick=()=>chep([['Nhóm, lớp','Loại','Số trẻ','Tối đa','Kết quả'],...ssBang.map(r=>{const m=SISO[r[1]][1];return [r[0],SISO[r[1]][0],r[2],m,(+r[2]||0)<=m?'Đạt':'Vượt '+((+r[2]||0)-m)]})].map(r=>r.join('\t')).join('\n'));
+}
+
+/* --- Sổ theo dõi hạn văn bản đến --- */
+let vbDen=doc('vbden',null)||(()=>{const t=new Date(),f=n=>{const d=new Date(t);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};return [
+ {so:'Mẫu 01',tt:'Báo cáo số liệu phổ cập học kì I',ng:'Hiệu phó phân hiệu chính',han:f(-1),xong:false},
+ {so:'Mẫu 02',tt:'Kế hoạch phòng chống dịch bệnh mùa đông',ng:'Hiệu phó phân hiệu 2',han:f(2),xong:false},
+ {so:'Mẫu 03',tt:'Danh sách trẻ thuộc diện hỗ trợ ăn trưa',ng:'Kế toán',han:f(10),xong:false},
+ {so:'Mẫu 04',tt:'Đăng kí chuyên đề cấp cụm',ng:'Hiệu phó phân hiệu 3',han:f(-5),xong:true}]})();
+function ccHanVB(){return `<p>Ghi lại văn bản đến có hạn xử lí. Công cụ tự sắp xếp theo hạn và tô màu: <span class="canh loi">Quá hạn</span> <span class="canh" style="background:#FFE7D6;color:#C2410C">Sắp đến hạn (≤ 3 ngày)</span> <span class="canh tot">Còn hạn</span>.</p>
+<div class="hang"><label class="truong">Số, kí hiệu<input id="vb-so" style="width:130px"></label><label class="truong" style="flex:1;min-width:220px">Trích yếu<input id="vb-tt" style="width:100%"></label><label class="truong">Người xử lí (vị trí)<input id="vb-ng" style="width:170px"></label><label class="truong">Hạn<input id="vb-han" type="date" style="width:160px"></label><button class="nut cam" id="vb-them" style="align-self:end">+ Thêm</button></div>
+<div class="kq" id="vb-kq"></div>
+<div class="cuon" style="margin-top:12px"><table class="bang" id="vb-bang"></table></div>
+<div class="hang"><button class="nut trang nho" id="vb-chep">📋 Sao chép danh sách chưa xong</button><button class="nut trang nho" id="vb-xoaxong">Xóa các văn bản đã xong</button></div>
+<div class="ghichu">🔒 Dữ liệu chỉ lưu trên trình duyệt của máy này, dùng làm sổ nhắc việc cá nhân. Sổ đăng kí văn bản chính thức vẫn thực hiện trên hệ thống quản lí văn bản của trường. Dữ liệu mẫu ban đầu ghi "Mẫu", thầy/cô xóa đi khi dùng thật.</div>`}
+function veHanVB(){
+  const nay=new Date();nay.setHours(0,0,0,0);
+  const ds=vbDen.map((v,i)=>{const h=new Date(v.han+'T00:00:00'),con=Math.round((h-nay)/864e5);return {...v,i,con}}).sort((a,b)=>(a.xong-b.xong)||(a.con-b.con));
+  let qh=0,sap=0,ch=0;
+  $('#vb-bang').innerHTML='<tr><th>Trích yếu</th><th>Số, kí hiệu</th><th>Người xử lí</th><th>Hạn</th><th>Tình trạng</th><th>Xong</th><th></th></tr>'+ds.map(v=>{let tag;
+    if(v.xong)tag='<span class="canh" style="background:#EEE;color:#666">Đã xong</span>';
+    else if(isNaN(v.con))tag='<span class="canh">Chưa có hạn</span>';
+    else if(v.con<0){qh++;tag=`<span class="canh loi">Quá hạn ${-v.con} ngày</span>`}
+    else if(v.con<=3){sap++;tag=`<span class="canh" style="background:#FFE7D6;color:#C2410C">${v.con?'Còn '+v.con+' ngày':'Hạn hôm nay'}</span>`}
+    else{ch++;tag=`<span class="canh tot">Còn ${v.con} ngày</span>`}
+    return `<tr style="${v.xong?'opacity:.55':''}"><td style="text-align:left">${esc(v.tt)}</td><td>${esc(v.so)}</td><td>${esc(v.ng)}</td><td>${v.han?new Date(v.han+'T00:00:00').toLocaleDateString('vi-VN'):''}</td><td>${tag}</td><td><input type="checkbox" data-vbx="${v.i}" ${v.xong?'checked':''} style="width:20px;height:20px;accent-color:var(--bac-ha)"></td><td><button class="nut trang nho" data-vbxoa="${v.i}">✕</button></td></tr>`}).join('');
+  $('#vb-kq').innerHTML=`<div class="o"><small>Quá hạn</small><b class="chuadat">${qh}</b></div><div class="o"><small>Sắp đến hạn</small><b style="color:#C2410C">${sap}</b></div><div class="o"><small>Còn hạn</small><b class="dat">${ch}</b></div>`;
+  luu('vbden',vbDen);
+}
+function ganHanVB(){
+  veHanVB();
+  $('#vb-them').onclick=()=>{const tt=$('#vb-tt').value.trim();if(!tt){toast('Hãy nhập trích yếu');return}vbDen.push({so:$('#vb-so').value.trim(),tt,ng:$('#vb-ng').value.trim(),han:$('#vb-han').value,xong:false});['vb-so','vb-tt','vb-ng','vb-han'].forEach(i=>$('#'+i).value='');veHanVB()};
+  const b=$('#vb-bang');
+  b.addEventListener('change',e=>{const c=e.target.closest('[data-vbx]');if(c){vbDen[+c.dataset.vbx].xong=c.checked;veHanVB()}});
+  b.addEventListener('click',e=>{const x=e.target.closest('[data-vbxoa]');if(x){vbDen.splice(+x.dataset.vbxoa,1);veHanVB()}});
+  $('#vb-xoaxong').onclick=()=>{vbDen=vbDen.filter(v=>!v.xong);veHanVB()};
+  $('#vb-chep').onclick=()=>chep(['Trích yếu\tSố, kí hiệu\tNgười xử lí\tHạn',...vbDen.filter(v=>!v.xong).map(v=>[v.tt,v.so,v.ng,v.han].join('\t'))].join('\n'));
+}
+
+/* ============ HIỂN THỊ: PHÂN HIỆU ============ */
+let dtBang=doc('dt',null)||JSON.parse(JSON.stringify(DT_MAU));
+function veDiemTruong(){
+  $('#dt-bang').innerHTML=`<tr><th>Phân hiệu</th><th>Phụ trách</th><th>Số nhóm, lớp</th><th>Số trẻ</th><th>Ghi chú</th><th></th></tr>`+dtBang.map((r,i)=>`<tr>${r.map((o,j)=>`<td><input data-dt="${i}-${j}" value="${esc(o)}" ${j===2||j===3?'type="number" min="0" style="width:90px"':''}></td>`).join('')}<td><button class="nut trang nho" data-dtxoa="${i}">✕</button></td></tr>`).join('')+
+   `<tr><td><b>Tổng</b></td><td></td><td><b>${dtBang.reduce((s,r)=>s+(+r[2]||0),0)}</b></td><td><b>${dtBang.reduce((s,r)=>s+(+r[3]||0),0)}</b></td><td colspan="2"></td></tr>`;
+  $('#bc-o').innerHTML=dtBang.map((r,i)=>`<div class="the" style="padding:14px"><b>${esc(r[0]||'Phân hiệu '+(i+1))}</b><div class="hang" style="margin:8px 0"><label class="truong">Trẻ có mặt<input data-bc="${i}-0" type="number" min="0" style="width:110px"></label><label class="truong">Suất ăn<input data-bc="${i}-1" type="number" min="0" style="width:110px"></label></div><label class="truong">Sự việc cần báo (không ghi tên trẻ)<input data-bc="${i}-2" style="width:100%" placeholder="Bình thường"></label></div>`).join('');
+  luu('dt',dtBang); veBaoCao();
+}
+function veBaoCao(){
+  const d=new Date(), v=k=>{const e=document.querySelector(`[data-bc="${k}"]`);return e?e.value.trim():''};
+  let tm=0,sa=0;
+  const dong=dtBang.map((r,i)=>{const a=+v(i+'-0')||0,b=+v(i+'-1')||0;tm+=a;sa+=b;const sv=v(i+'-2')||'Bình thường';return `• ${r[0]||'Phân hiệu '+(i+1)} (${r[1]}): có mặt ${a}/${+r[3]||0} trẻ, ${b} suất ăn. ${sv}.`});
+  const tong=dtBang.reduce((s,r)=>s+(+r[3]||0),0);
+  $('#bc-ra').textContent=`BÁO CÁO NHANH NGÀY ${d.toLocaleDateString('vi-VN')}\n${dong.join('\n')}\nToàn trường: có mặt ${tm}/${tong} trẻ (${tong?Math.round(tm/tong*100):0}%), ${sa} suất ăn.`;
+}
+function ganDiemTruong(){
+  const b=$('#dt-bang');
+  b.addEventListener('input',e=>{const i=e.target.closest('[data-dt]');if(i){const[r,c]=i.dataset.dt.split('-').map(Number);dtBang[r][c]=i.value;luu('dt',dtBang);if(c!==4&&c!==1){clearTimeout(b._t);b._t=setTimeout(veDiemTruong,600)}}});
+  b.addEventListener('click',e=>{const x=e.target.closest('[data-dtxoa]');if(x){dtBang.splice(+x.dataset.dtxoa,1);veDiemTruong()}});
+  $('#dt-them').onclick=()=>{dtBang.push(['Phân hiệu '+(dtBang.length+1),'Hiệu phó',0,0,'']);veDiemTruong()};
+  $('#dt-chep').onclick=()=>chep([['Phân hiệu','Phụ trách','Số nhóm, lớp','Số trẻ','Ghi chú'],...dtBang].map(r=>r.join('\t')).join('\n'));
+  $('#bc-o').addEventListener('input',veBaoCao);
+  $('#bc-chep').onclick=()=>chep($('#bc-ra').textContent);
+  $('#dt-raci').onclick=()=>{raci=JSON.parse(JSON.stringify(MAU_RACI.phanhieu));luu('raci',raci);di('tools',{tool:'raci'})};
+  $('#dt-nt').innerHTML=NGUYENTAC.map(theQT).join('');
+  veDiemTruong();
+}
+MAU_RACI.phanhieu={ten:'Điều hành trường nhiều phân hiệu',vai:['Hiệu trưởng','HP phân hiệu chính','HP phân hiệu','Văn thư – Kế toán','Giáo viên'],hang:[
+ ['Tiếp nhận, vào sổ văn bản đến','A','I','I','R','–'],
+ ['Giao việc theo văn bản cho phân hiệu','A','C','R','I','I'],
+ ['Báo cáo nhanh sĩ số, suất ăn hằng ngày','I','C','A','I','R'],
+ ['Tổng hợp báo cáo toàn trường','A','R','C','C','–'],
+ ['Xử lí sự việc phát sinh tại phân hiệu','A','C','R','–','C'],
+ ['Kiểm tra nội bộ các phân hiệu','A','R','R','–','I'],
+ ['Chuẩn bị, tổ chức giao ban Ban giám hiệu hằng tuần','A','R','C','I','–'],
+ ['Công khai thông tin toàn trường','A','R','C','R','I']]};
 
 /* ============ KHỞI TẠO ============ */
 function khoiTao(){
@@ -742,6 +1209,9 @@ function khoiTao(){
   $('#qt-tatca').innerHTML=QUYTAC.map(theQT).join('');
   $('#faq').innerHTML=FAQ.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
   veVanBan();
+  $('#qtr-tatca').innerHTML=QUYTRINH.map(theQTr).join('');
+  $('#qtr-noibat').innerHTML=QUYTRINH.slice(0,4).map(theQTr).join('');
+  veLichViec(); veViecThangNay(); veHoSo(); ganDiemTruong();
 }
 khoiTao();
 </script>
